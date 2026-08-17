@@ -4,6 +4,13 @@
  */
 package com.Modelo;
 
+import com.Controlador.ConexionBDD;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+
 public class Categoria {
    private int idCate;
    private String nombre;
@@ -37,5 +44,31 @@ public class Categoria {
         return getNombre();
     }
    
-   
+    ConexionBDD conectar = new ConexionBDD();
+    Connection conectado = (Connection) conectar.conectar();
+    PreparedStatement ejecutar;
+    ResultSet resultado;
+ 
+    public ArrayList<Categoria> obtenerCategorias() {
+        ArrayList<Categoria> lregistros = new ArrayList<>();
+        try {
+            String sentenciaSQL = "SELECT * FROM categoria";
+            ejecutar = conectado.prepareStatement(sentenciaSQL);
+            ResultSet res = ejecutar.executeQuery();
+ 
+            while (res.next()) {
+                Categoria c = new Categoria();
+                c.setIdCate(res.getInt("idCateg"));
+                c.setNombre(res.getString("nombre_cate"));
+                lregistros.add(c);
+            }
+            res.close();
+            ejecutar.close();
+            conectado.close();
+ 
+        } catch (SQLException e) {
+            System.out.println("------" + e);
+        }
+        return lregistros;
+    }
 }
