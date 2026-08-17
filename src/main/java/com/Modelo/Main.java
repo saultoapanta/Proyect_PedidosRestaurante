@@ -10,17 +10,14 @@ public class Main {
         ConexionBDD cn=  new ConexionBDD();
         cn.conectar();
         
-        //Categoria c = new Categoria();
-        //c.obtenerCategorias();
+        Categoria c = new Categoria();
+        c.obtenerCategorias();
         //System.out.println(c.obtenerCategorias());
         
-//        Platillo modelo = new Platillo();
-//        PlatilloVista vista = new PlatilloVista();
-//        PlatilloControlador control = new PlatilloControlador(modelo, vista);
-//        control.iniciar();
-
-    Mesero m =new Mesero();
-        System.out.println(m.obtenerMesero().toString());
+        Platillo modelo = new Platillo();
+        PlatilloVista vista = new PlatilloVista();
+        PlatilloControlador control = new PlatilloControlador(modelo, vista);
+        control.iniciar();
     
     }
 }
