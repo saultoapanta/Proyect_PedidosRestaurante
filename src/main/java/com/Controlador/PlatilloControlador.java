@@ -20,20 +20,21 @@ public class PlatilloControlador {
 
     public void recuperarPlatillo() {
         String nombre = vista.getTxtNombre();
-        String precioSt = vista.getTxtPrecio()+"";
-        boolean diponible = vista.isDisponible();
+        String precioSt = vista.getTxtPrecio();
+        String cantidadSt = vista.getTxtCantidad();
         
         Categoria categoria = new Categoria();
         categoria.setIdCate(vista.getCategoriaSeleccionada());
         System.out.println("-----------"+vista.getCategoriaSeleccionada());
         
-        if (!nombre.isEmpty() && !precioSt.isEmpty() && categoria != null) {
+        if (!nombre.isEmpty() && !precioSt.isEmpty() && !cantidadSt.isEmpty() && categoria != null) {
 
             double precio = Double.parseDouble(precioSt);
+            int cantidad = Integer.parseInt(cantidadSt);
             
             modelo.setNombre(nombre);
             modelo.setPrecio(precio);
-            modelo.setDisponible(diponible);
+            modelo.setCantidad(cantidad);
             modelo.setCategoria(categoria);
 
             int idGenerado = modelo.insertarPatilloSP(modelo, categoria.getIdCate());

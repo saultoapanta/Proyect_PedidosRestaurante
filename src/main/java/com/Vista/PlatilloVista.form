@@ -41,9 +41,11 @@
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Component id="txtNombre" min="-2" pref="186" max="-2" attributes="0"/>
-                          <Component id="chbxDisponibe" min="-2" max="-2" attributes="0"/>
                           <Component id="cmbCategoria" alignment="0" min="-2" pref="139" max="-2" attributes="0"/>
-                          <Component id="txtPrecio" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
+                          <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
+                              <Component id="txtCantidad" alignment="0" max="32767" attributes="0"/>
+                              <Component id="txtPrecio" alignment="0" pref="170" max="32767" attributes="0"/>
+                          </Group>
                       </Group>
                   </Group>
                   <Group type="102" alignment="0" attributes="0">
@@ -73,7 +75,7 @@
               <EmptySpace type="separate" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="jLabel4" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="chbxDisponibe" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="txtCantidad" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace type="separate" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
@@ -82,7 +84,7 @@
               </Group>
               <EmptySpace min="-2" pref="28" max="-2" attributes="0"/>
               <Component id="btnCrear" min="-2" max="-2" attributes="0"/>
-              <EmptySpace pref="39" max="32767" attributes="0"/>
+              <EmptySpace pref="33" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -105,7 +107,7 @@
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel4">
       <Properties>
-        <Property name="text" type="java.lang.String" value="DISPONIBLE"/>
+        <Property name="text" type="java.lang.String" value="CANTIDAD"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel5">
@@ -116,11 +118,6 @@
     <Component class="javax.swing.JTextField" name="txtNombre">
     </Component>
     <Component class="javax.swing.JTextField" name="txtPrecio">
-    </Component>
-    <Component class="javax.swing.JCheckBox" name="chbxDisponibe">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="&#xbf;Esta Diponible?"/>
-      </Properties>
     </Component>
     <Component class="javax.swing.JComboBox" name="cmbCategoria">
       <Properties>
@@ -136,6 +133,8 @@
       <Properties>
         <Property name="text" type="java.lang.String" value="INSERTAR"/>
       </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="txtCantidad">
     </Component>
   </SubComponents>
 </Form>

@@ -15,18 +15,20 @@ public class Platillo {
     private int idPlatillo;
     private String nombre;
     private double precio;
-    private boolean disponible;
+    private int cantidad;
     private Categoria categoria;
 
     public Platillo() {
     }
 
-    public Platillo(int idPlatillo, String nombre, double precio, boolean disponible, Categoria categoria) {
+    public Platillo(int idPlatillo, String nombre, double precio, int cantidad, Categoria categoria, PreparedStatement ejecutar, ResultSet resultado) {
         this.idPlatillo = idPlatillo;
         this.nombre = nombre;
         this.precio = precio;
-        this.disponible = disponible;
+        this.cantidad = cantidad;
         this.categoria = categoria;
+        this.ejecutar = ejecutar;
+        this.resultado = resultado;
     }
 
     public int getIdPlatillo() {
@@ -53,12 +55,12 @@ public class Platillo {
         this.precio = precio;
     }
 
-    public boolean isDisponible() {
-        return disponible;
+    public int getCantidad() {
+        return cantidad;
     }
 
-    public void setDisponible(boolean disponible) {
-        this.disponible = disponible;
+    public void setCantidad(int cantidad) {
+        this.cantidad = cantidad;
     }
     
        public Categoria getCategoria() {
@@ -71,7 +73,7 @@ public class Platillo {
 
     @Override
     public String toString() {
-        return "nombre: " + nombre + " precio: " + precio;
+        return "nombre: " + nombre + " precio: " + precio + "cantidad: "+ cantidad;
     }
     
     
@@ -87,7 +89,7 @@ public class Platillo {
             
             ejecutar.setString(1, p.getNombre());
             ejecutar.setDouble(2, precio);
-            ejecutar.setBoolean(3, disponible); 
+            ejecutar.setInt(3, cantidad); 
             ejecutar.setInt(4, idCategoria);
             
             // parametro de salida idPlatillo 
@@ -99,12 +101,10 @@ public class Platillo {
             idGenerado = ejecutar.getInt(5);
             
             if (idGenerado > -1) {
-                JOptionPane.showMessageDialog(null,
-                        "Platillo registrado con exito");
+                System.out.println("Platillo registrado con exito");
                 ejecutar.close();
             } else {
-                JOptionPane.showMessageDialog(null,
-                        "El platillo no ha sido registrado,"
+                System.out.println("El platillo no ha sido registrado,"
                         + " revise que los datos ingresados sean correctos");
             }
             //conectado.close();

@@ -68,7 +68,7 @@ public class Mesero {
 
     @Override
     public String toString() {
-        return "Mesero{" + "nombre=" + nombre + ", rol=" + rol + ", Usuario=" + Usuario + ", clave=" + clave + '}';
+        return  "nombre :" + nombre + ", rol :" + rol ;
     }
     
     

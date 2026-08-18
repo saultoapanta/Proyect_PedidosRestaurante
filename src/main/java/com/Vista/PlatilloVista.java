@@ -29,15 +29,15 @@ public class PlatilloVista extends javax.swing.JFrame {
       public JButton getBtnCrear() {
         return btnCrear;
     }
+
+    public String getTxtCantidad() {
+        return txtCantidad.getText();
+    }
+
+    public void setTxtCantidad(String mensaje) {
+        this.txtCantidad.setText(mensaje);
+    }
     
-    public boolean isDisponible() {
-        return chbxDisponibe.isSelected();
-    }
-
-    public void setDisponibe(boolean disponible) {
-        this.chbxDisponibe.setSelected(disponible);
-    }
-
     public int getCategoriaSeleccionada() {
         return cmbCategoria.getSelectedIndex();
     }
@@ -83,9 +83,9 @@ public class PlatilloVista extends javax.swing.JFrame {
         jLabel5 = new javax.swing.JLabel();
         txtNombre = new javax.swing.JTextField();
         txtPrecio = new javax.swing.JTextField();
-        chbxDisponibe = new javax.swing.JCheckBox();
         cmbCategoria = new javax.swing.JComboBox<>();
         btnCrear = new javax.swing.JButton();
+        txtCantidad = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -95,11 +95,9 @@ public class PlatilloVista extends javax.swing.JFrame {
 
         jLabel3.setText("PRECIO");
 
-        jLabel4.setText("DISPONIBLE");
+        jLabel4.setText("CANTIDAD");
 
         jLabel5.setText("ID CATEGORIA");
-
-        chbxDisponibe.setText("¿Esta Diponible?");
 
         btnCrear.setText("INSERTAR");
 
@@ -123,9 +121,10 @@ public class PlatilloVista extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(chbxDisponibe)
                             .addComponent(cmbCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                .addComponent(txtCantidad, javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(txtPrecio, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 170, Short.MAX_VALUE))))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(80, 80, 80)
                         .addComponent(btnCrear)))
@@ -147,14 +146,14 @@ public class PlatilloVista extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4)
-                    .addComponent(chbxDisponibe))
+                    .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel5)
                     .addComponent(cmbCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(28, 28, 28)
                 .addComponent(btnCrear)
-                .addContainerGap(39, Short.MAX_VALUE))
+                .addContainerGap(33, Short.MAX_VALUE))
         );
 
         pack();
@@ -187,13 +186,13 @@ public class PlatilloVista extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCrear;
-    private javax.swing.JCheckBox chbxDisponibe;
     private javax.swing.JComboBox<String> cmbCategoria;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JTextField txtCantidad;
     private javax.swing.JTextField txtNombre;
     private javax.swing.JTextField txtPrecio;
     // End of variables declaration//GEN-END:variables

@@ -10,9 +10,13 @@ public class Main {
         ConexionBDD cn=  new ConexionBDD();
         cn.conectar();
         
-        Categoria c = new Categoria();
-        c.obtenerCategorias();
-        //System.out.println(c.obtenerCategorias());
+//        Categoria c = new Categoria();
+//        c.obtenerCategorias();
+//        System.out.println(c.obtenerCategorias());
+        
+//        Mesero m = new Mesero();
+//        System.out.println(m.obtenerMesero());
+        
         
         Platillo modelo = new Platillo();
         PlatilloVista vista = new PlatilloVista();
