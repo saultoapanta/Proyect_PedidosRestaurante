@@ -11,13 +11,13 @@ public class Orden {
     private double montoDescuento;
     private double total;
     private Mesa mesa;
-    private Mesero mesero;
+    private Usuario mesero;
     private List<DetalleOrden> detalle;
 
     public Orden() {
     }
 
-    public Orden(int idOrden, String estado, LocalDate fecha, double subtotal, double montoDescuento, double total, Mesa mesa, Mesero mesero, List<DetalleOrden> detalle) {
+    public Orden(int idOrden, String estado, LocalDate fecha, double subtotal, double montoDescuento, double total, Mesa mesa, Usuario mesero, List<DetalleOrden> detalle) {
         this.idOrden = idOrden;
         this.estado = estado;
         this.fecha = fecha;
@@ -85,11 +85,11 @@ public class Orden {
         this.mesa = mesa;
     }
 
-    public Mesero getMesero() {
+    public Usuario getMesero() {
         return mesero;
     }
 
-    public void setMesero(Mesero mesero) {
+    public void setMesero(Usuario mesero) {
         this.mesero = mesero;
     }
 

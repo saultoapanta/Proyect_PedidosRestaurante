@@ -2,23 +2,24 @@
 package com.Modelo;
 
 import com.Controlador.ConexionBDD;
+import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
-public class Mesero {
+public class Usuario {
     private int idEmpleado;
     private String nombre;
     private String rol;
     private String Usuario;
     private String clave;
 
-    public Mesero() {
+    public Usuario() {
     }
 
-    public Mesero(int idEmpleado, String nombre, String rol, String Usuario, String clave) {
+    public Usuario(int idEmpleado, String nombre, String rol, String Usuario, String clave) {
         this.idEmpleado = idEmpleado;
         this.nombre = nombre;
         this.rol = rol;
@@ -71,22 +72,19 @@ public class Mesero {
         return  "nombre :" + nombre + ", rol :" + rol ;
     }
     
-    
-    
     ConexionBDD conectar = new ConexionBDD();
     Connection conectado = (Connection) conectar.conectar();
     PreparedStatement ejecutar;
     ResultSet resultado;
  
-    public ArrayList<Mesero> obtenerMesero() {
-        ArrayList<Mesero> lregistros = new ArrayList<>();
-        try {
-            String sentenciaSQL = "SELECT * FROM empleado";
-            ejecutar = conectado.prepareStatement(sentenciaSQL);
-            ResultSet res = ejecutar.executeQuery();
+    public ArrayList<Usuario> obtenerEmpleado() {
+        ArrayList<Usuario> lregistros = new ArrayList<>();
+        String sentenciaSQL = "{call sp_ObtenerUsuario()}";
+        try (CallableStatement ejecuta = conectado.prepareCall(sentenciaSQL)){
+            ResultSet res = ejecuta.executeQuery();
  
             while (res.next()) {
-                Mesero m = new Mesero();
+                Usuario m = new Usuario();
                 m.setIdEmpleado(res.getInt("idEmpleado"));
                 m.setNombre(res.getString("nombre"));
                 m.setRol(res.getString("rol"));
@@ -95,7 +93,7 @@ public class Mesero {
                 lregistros.add(m);
             }
             res.close();
-            ejecutar.close();
+            ejecuta.close();
             conectado.close();
  
         } catch (SQLException e) {

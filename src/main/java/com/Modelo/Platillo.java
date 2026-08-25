@@ -21,14 +21,12 @@ public class Platillo {
     public Platillo() {
     }
 
-    public Platillo(int idPlatillo, String nombre, double precio, int cantidad, Categoria categoria, PreparedStatement ejecutar, ResultSet resultado) {
+    public Platillo(int idPlatillo, String nombre, double precio, int cantidad, Categoria categoria ) {
         this.idPlatillo = idPlatillo;
         this.nombre = nombre;
         this.precio = precio;
         this.cantidad = cantidad;
         this.categoria = categoria;
-        this.ejecutar = ejecutar;
-        this.resultado = resultado;
     }
 
     public int getIdPlatillo() {
@@ -79,7 +77,7 @@ public class Platillo {
     
     ConexionBDD conectar = new ConexionBDD();
     Connection conectado = (Connection) conectar.conectar();
-    PreparedStatement ejecutar;
+   
     ResultSet resultado;
     
      public int insertarPatilloSP(Platillo p,int idCategoria) {
@@ -88,11 +86,10 @@ public class Platillo {
         try (CallableStatement ejecutar = conectado.prepareCall(sentenciaSQL)){
             
             ejecutar.setString(1, p.getNombre());
-            ejecutar.setDouble(2, precio);
-            ejecutar.setInt(3, cantidad); 
+            ejecutar.setDouble(2, p.getPrecio());
+            ejecutar.setInt(3, p.getCantidad()); 
             ejecutar.setInt(4, idCategoria);
             
-            // parametro de salida idPlatillo 
             ejecutar.registerOutParameter(5, Types.INTEGER);
             
             ejecutar.execute();
@@ -116,5 +113,30 @@ public class Platillo {
         return idGenerado;
     }
     
+     
+     public ArrayList<String[]> obtenerPlatillo() {
+        ArrayList<String[]> lPlatillo = new ArrayList<>();
+        String sentenciaSQL = "{call sp_ObtenerPlatillos()}";
+        try (CallableStatement ejecutar = conectado.prepareCall(sentenciaSQL)){
+            ResultSet res = ejecutar.executeQuery();
+
+            while (res.next()) {
+                String[] lisProductos = new String[5];
+                lisProductos[0] = res.getInt("idplatillo")+"";
+                lisProductos[1] = res.getString("nombre");
+                lisProductos[2] = res.getDouble("precio")+"";
+                lisProductos[3] = res.getInt("cantidad")+"";
+                lisProductos[4] = res.getInt("idcateg")+"";
+                lPlatillo.add(lisProductos);
+            }
+            res.close();
+            ejecutar.close();
+           
+            return lPlatillo;
+        } catch (SQLException e) {
+            System.out.println("------" + e);
+        }
+        return lPlatillo;
+    }
 
 }

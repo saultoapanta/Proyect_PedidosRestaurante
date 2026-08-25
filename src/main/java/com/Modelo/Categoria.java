@@ -41,7 +41,7 @@ public class Categoria {
 
     @Override
     public String toString() {
-        return getNombre();
+        return nombre;
     }
    
     ConexionBDD conectar = new ConexionBDD();

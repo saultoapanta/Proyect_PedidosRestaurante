@@ -1,6 +1,6 @@
 
 package com.Controlador;
 
-public class MeseroControlador {
+public class UsuarioControlador {
     
 }
