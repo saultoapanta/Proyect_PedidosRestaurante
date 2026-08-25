@@ -5,6 +5,7 @@
 package com.Vista;
 
 import com.Modelo.Mesa;
+import com.Modelo.Platillo;
 import com.Modelo.Usuario;
 import java.util.List;
 import javax.swing.JComboBox;
@@ -14,14 +15,14 @@ import javax.swing.JTextField;
  *
  * @author sjtoa
  */
-public class MaestroDetalleVista extends javax.swing.JFrame {
+public class DetalleOrdenVista extends javax.swing.JFrame {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MaestroDetalleVista.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DetalleOrdenVista.class.getName());
 
     /**
      * Creates new form MaestroDetalleVista
      */
-    public MaestroDetalleVista() {
+    public DetalleOrdenVista() {
         initComponents();
     }
 
@@ -65,7 +66,6 @@ public class MaestroDetalleVista extends javax.swing.JFrame {
 
         txtFecha.setEditable(false);
 
-        cmbMesero.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         cmbMesero.addActionListener(this::cmbMeseroActionPerformed);
 
         jLabel5.setText("MESERO");
@@ -216,7 +216,7 @@ public class MaestroDetalleVista extends javax.swing.JFrame {
 //        //</editor-fold>
 //
 //        /* Create and display the form */
-//        java.awt.EventQueue.invokeLater(() -> new MaestroDetalleVista().setVisible(true));
+//        java.awt.EventQueue.invokeLater(() -> new DetalleOrdenVista().setVisible(true));
 //    }
     public JComboBox<String> getCmbCategoria() {
         return cmbCategoria;
@@ -232,6 +232,13 @@ public class MaestroDetalleVista extends javax.swing.JFrame {
 
     public void setCmbProducto(JComboBox<String> cmbProducto) {
         this.cmbProducto = cmbProducto;
+    }
+    
+    public void cargarPlatillo(List<Platillo> platillo) {
+        cmbProducto.removeAllItems();
+        for (Platillo p : platillo) {
+            cmbProducto.addItem(p.getNombre());
+        }
     }
 
     public String getTxtCantidad() {
@@ -294,7 +301,7 @@ public class MaestroDetalleVista extends javax.swing.JFrame {
     public void cargarMesero(List<Usuario> usuario) {
         cmbMesero.removeAllItems();
         for (Usuario u : usuario) {
-            cmbMesero.addItem(u.getNombre());
+            cmbMesero.addItem(u);
         }
     }
     
@@ -302,7 +309,7 @@ public class MaestroDetalleVista extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JComboBox<String> cmbCategoria;
     private javax.swing.JComboBox<Mesa> cmbMesa;
-    private javax.swing.JComboBox<String> cmbMesero;
+    private javax.swing.JComboBox<Usuario> cmbMesero;
     private javax.swing.JComboBox<String> cmbProducto;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;

@@ -5,6 +5,7 @@
 package com.Modelo;
 
 import com.Controlador.ConexionBDD;
+import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -51,10 +52,10 @@ public class Categoria {
  
     public ArrayList<Categoria> obtenerCategorias() {
         ArrayList<Categoria> lregistros = new ArrayList<>();
-        try {
-            String sentenciaSQL = "SELECT * FROM categoria";
-            ejecutar = conectado.prepareStatement(sentenciaSQL);
-            ResultSet res = ejecutar.executeQuery();
+        String sentenciaSQL = "{call sp_ObtenerCategoria()}";
+        
+        try (CallableStatement ejecuta = conectado.prepareCall(sentenciaSQL)){
+            ResultSet res = ejecuta.executeQuery();
  
             while (res.next()) {
                 Categoria c = new Categoria();
@@ -63,9 +64,9 @@ public class Categoria {
                 lregistros.add(c);
             }
             res.close();
-            ejecutar.close();
+            ejecuta.close();
             conectado.close();
- 
+        
         } catch (SQLException e) {
             System.out.println("------" + e);
         }

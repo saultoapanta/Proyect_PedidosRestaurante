@@ -139,4 +139,31 @@ public class Platillo {
         return lPlatillo;
     }
 
+     
+    //platillos por categoria 
+     public ArrayList<Platillo> PlatillosCategoria(int idCateg) {
+    ArrayList<Platillo> lista = new ArrayList<>();
+    String sentenciaSQL = "{call sp_ObtenerPlatillosCate(?)}";
+    ConexionBDD conexion = new ConexionBDD();
+    try {
+        CallableStatement ejecutar = conectado.prepareCall(sentenciaSQL);
+        ejecutar.setInt(1, idCateg);
+        ResultSet res = ejecutar.executeQuery();
+
+        while (res.next()) {
+            Platillo p = new Platillo();
+            p.setIdPlatillo(res.getInt("idplatillo"));
+            p.setNombre(res.getString("nombre"));
+            p.setPrecio(res.getDouble("precio"));
+            lista.add(p);
+        }
+        res.close();
+        ejecutar.close();
+        conectado.close();
+    } catch (SQLException e) {
+        System.out.println("Error al obtener platillos: " + e.getMessage());
+    }
+
+    return lista;
+}
 }

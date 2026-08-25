@@ -88,7 +88,7 @@ public class Usuario {
                 m.setIdEmpleado(res.getInt("idEmpleado"));
                 m.setNombre(res.getString("nombre"));
                 m.setRol(res.getString("rol"));
-                m.setUsuario(res.getString("Usuario"));
+                m.setUsuario(res.getString("usuario"));
                 m.setClave(res.getString("clave"));
                 lregistros.add(m);
             }
