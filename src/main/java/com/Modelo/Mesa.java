@@ -49,7 +49,7 @@ public class Mesa {
 
     @Override
     public String toString() {
-        return "mesa: "+numeroMesa ;
+        return ""+numeroMesa ;
     }
 
     ConexionBDD conectar = new ConexionBDD();

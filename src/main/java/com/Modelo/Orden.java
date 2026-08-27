@@ -1,7 +1,14 @@
 package com.Modelo;
 
+import com.Controlador.ConexionBDD;
+import java.sql.CallableStatement;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
+import javax.swing.JOptionPane;
 
 public class Orden {
 
@@ -12,14 +19,14 @@ public class Orden {
     private String tipoDescuento;
     private double montoDescuento;
     private double total;
-    private Mesa mesa;
     private Usuario mesero;
-    private List<DetalleOrden> detalle;
+    private Mesa mesa;
 
+    // private List<DetalleOrden> detalle;
     public Orden() {
     }
 
-    public Orden(int idOrden, String estado, LocalDate fecha, double subtotal, String tipoDescuento, double montoDescuento, double total, Mesa mesa, Usuario mesero, List<DetalleOrden> detalle) {
+    public Orden(int idOrden, String estado, LocalDate fecha, double subtotal, String tipoDescuento, double montoDescuento, double total, Mesa mesa, Usuario mesero) {
         this.idOrden = idOrden;
         this.estado = estado;
         this.fecha = fecha;
@@ -29,7 +36,7 @@ public class Orden {
         this.total = total;
         this.mesa = mesa;
         this.mesero = mesero;
-        this.detalle = detalle;
+        //this.detalle = detalle;
     }
 
     public int getIdOrden() {
@@ -104,12 +111,54 @@ public class Orden {
         this.mesero = mesero;
     }
 
-    public List<DetalleOrden> getDetalle() {
-        return detalle;
-    }
+//    public List<DetalleOrden> getDetalle() {
+//        return detalle;
+//    }
+//
+//    public void setDetalle(List<DetalleOrden> detalle) {
+//        this.detalle = detalle;
+//    }
+    
+    ConexionBDD conectar = new ConexionBDD();
+    Connection conectado = (Connection) conectar.conectar();
+    PreparedStatement ejecutar;
+    ResultSet resultado;
 
-    public void setDetalle(List<DetalleOrden> detalle) {
-        this.detalle = detalle;
+    public int insertarOrdenSP(Orden orden) {
+        int idOrdenGenerado = -1;
+        String sentenciaSQL = "{call sp_insertarOrden(?, ?, ?, ?, ?, ?, ?, ?)}";
+
+        try (CallableStatement ejecutar = conectado.prepareCall(sentenciaSQL)) {
+            // 1. Parámetros de entrada (IN)
+            ejecutar.setString(1, orden.getEstado());
+            ejecutar.setDouble(2, orden.getSubtotal());
+            ejecutar.setString(3, orden.getTipoDescuento());
+            ejecutar.setDouble(4, orden.getMontoDescuento());
+            ejecutar.setDouble(5, orden.getTotal());
+            ejecutar.setInt(6, orden.getMesero().getIdEmpleado());
+            ejecutar.setInt(7, orden.getMesa().getIdMesa());
+
+            // 2. Parámetro de salida (OUT) para obtener la clave primaria (p_idOrden)
+            ejecutar.registerOutParameter(8, java.sql.Types.INTEGER);
+
+            // 3. Ejecutar el Stored Procedure
+            ejecutar.execute();
+
+            // 4. Recuperar la Primary Key recién insertada
+            idOrdenGenerado = ejecutar.getInt(8);
+
+            if (idOrdenGenerado > 0) {
+                JOptionPane.showMessageDialog(null, "Orden registrada con éxito");
+            } else {
+                JOptionPane.showMessageDialog(null, "La Orden no pudo ser creada, revise los datos ingresados.");
+            }
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al registrar la Orden. Comuníquese con el administrador.");
+            System.out.println("Error SQL en insertarOrdenSP: " + e.getMessage());
+        }
+
+        return idOrdenGenerado;
     }
 
 }

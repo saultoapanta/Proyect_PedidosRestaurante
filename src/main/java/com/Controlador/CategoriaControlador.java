@@ -25,14 +25,14 @@ public class CategoriaControlador {
     }
 
     // Cargar datos en combobox
-//    public void cargarCategoria() {
-//        vista.getCmbCategoria().removeAllItems();
-//        lcateg = modelo.obtenerCategorias();
-//
-//        for (Categoria c : lcateg) {
-//            vista.getCmbCategoria().addItem(c.getNombre());
-//        }
-//    }
+    public void cargarCategoria() {
+        vista.getCmbCategoria().removeAllItems();
+        lcateg = modelo.obtenerCategorias();
+
+        for (Categoria c : lcateg) {
+            vista.getCmbCategoria().addItem(c.getNombre());
+        }
+    }
     
 //    public void cargarProductosCate() {
 //        vista.getCmbProducto().removeAllItems();
@@ -53,19 +53,20 @@ public class CategoriaControlador {
 //        }
 //    }
     
-    public void cargarCategoria() {
-        lcateg = modelo.obtenerCategorias();
-        vista.cargarCategoria(lcateg);
-    }
+//    public void cargarCategoria() {
+//        lcateg = modelo.obtenerCategorias();
+//        vista.cargarCategoria(lcateg);
+//    }
     
     public void cargarProductosCate() {
-        Categoria categoriaSeleccionada = vista.getCategoriaSeleccionada();
+        int categoriaSeleccionada = vista.getCategoriaSeleccionada();
 
-        if (categoriaSeleccionada != null) {
-            Platillo mplatillo = new Platillo();
-            lProducto = mplatillo.PlatillosCategorias(categoriaSeleccionada.getIdCate());
-            vista.cargarPlatillo(lProducto); 
-        }
+            if (categoriaSeleccionada > -1 && lcateg != null && categoriaSeleccionada < lcateg.size()) {
+                Categoria categoria = lcateg.get(categoriaSeleccionada);
+                Platillo mplatillo = new Platillo();
+                lProducto = mplatillo.PlatillosCategorias(categoria.getIdCate());
+                vista.cargarPlatillo(lProducto); 
+            }
     }
 
     public void cargarCantidadPrecio() {

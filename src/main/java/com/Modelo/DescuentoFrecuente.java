@@ -2,7 +2,7 @@ package com.Modelo;
 
 public class DescuentoFrecuente extends DescuentoOrden {
 
-    private static final double porcentajeFre = 15.0;
+    private static final double porcentajeFre = 10.0;
     
     public DescuentoFrecuente() {
         super(porcentajeFre);

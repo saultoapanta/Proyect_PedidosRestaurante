@@ -7,6 +7,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import javax.swing.JComboBox;
 
 public class MesaControlador {
 
@@ -25,9 +26,12 @@ public class MesaControlador {
     }
 
     public void cargarMesa() {
-        Mesa m = new Mesa();
-        ArrayList<Mesa> mesa = m.obtenerMesas();
-        vista.cargarMesa(mesa);
+        vista.getCmbMesa().removeAllItems();
+        ArrayList<Mesa> lMesa = modelo.obtenerMesas();
+
+        for (Mesa m : lMesa) {
+            vista.setCmbMesa(m);
+        }
     }
 
     public void cargarFecha() {
