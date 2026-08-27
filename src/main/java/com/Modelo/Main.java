@@ -14,9 +14,6 @@ public class Main {
 //        c.obtenerCategorias();
 //        System.out.println(c.obtenerCategorias());
         
-//        Mesero m = new Mesero();
-//        System.out.println(m.obtenerMesero());
-        
         
         Platillo modelo = new Platillo();
         PlatilloVista vista = new PlatilloVista();

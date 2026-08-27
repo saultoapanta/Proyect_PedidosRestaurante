@@ -18,10 +18,10 @@ public class UsuarioControlador {
         this.vista = vista;
     }
     
-  public void cargarMesero() {
-        Usuario u = new Usuario();
-        ArrayList<Usuario> mesero = u.obtenerEmpleado();
-        vista.cargarMesero(mesero);
-        
-    }
+//  public void cargarMesero() {
+//        Usuario u = new Usuario();
+//        ArrayList<Usuario> mesero = u.obtenerEmpleado();
+//        vista.cargarMesero(mesero);
+//        
+//    }
 }

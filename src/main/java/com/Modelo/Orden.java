@@ -4,10 +4,12 @@ import java.time.LocalDate;
 import java.util.List;
 
 public class Orden {
+
     private int idOrden;
     private String estado;
     private LocalDate fecha;
     private double subtotal;
+    private String tipoDescuento;
     private double montoDescuento;
     private double total;
     private Mesa mesa;
@@ -17,11 +19,12 @@ public class Orden {
     public Orden() {
     }
 
-    public Orden(int idOrden, String estado, LocalDate fecha, double subtotal, double montoDescuento, double total, Mesa mesa, Usuario mesero, List<DetalleOrden> detalle) {
+    public Orden(int idOrden, String estado, LocalDate fecha, double subtotal, String tipoDescuento, double montoDescuento, double total, Mesa mesa, Usuario mesero, List<DetalleOrden> detalle) {
         this.idOrden = idOrden;
         this.estado = estado;
         this.fecha = fecha;
         this.subtotal = subtotal;
+        this.tipoDescuento = tipoDescuento;
         this.montoDescuento = montoDescuento;
         this.total = total;
         this.mesa = mesa;
@@ -59,6 +62,14 @@ public class Orden {
 
     public void setSubtotal(double subtotal) {
         this.subtotal = subtotal;
+    }
+
+    public String getTipoDescuento() {
+        return tipoDescuento;
+    }
+
+    public void setTipoDescuento(String tipoDescuento) {
+        this.tipoDescuento = tipoDescuento;
     }
 
     public double getMontoDescuento() {
@@ -101,6 +112,4 @@ public class Orden {
         this.detalle = detalle;
     }
 
-    
-    
 }
