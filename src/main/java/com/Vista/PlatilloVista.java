@@ -64,13 +64,22 @@ public class PlatilloVista extends javax.swing.JFrame {
     public Categoria getCategoriaSeleccionada() {
         return (Categoria) cmbCategoria.getSelectedItem();
     }
-    
-    public void cargarCategoria(List<Categoria> categoria) {
-        cmbCategoria.removeAllItems();
-        for(Categoria c : categoria){
-            cmbCategoria.addItem(c);
-        }
+
+    public JComboBox<Categoria> getCmbCategoria() {
+        return cmbCategoria;
     }
+
+    public void setCmbCategoria(Categoria ca) {
+        this.cmbCategoria.addItem(ca);
+    }
+    
+    
+//    public void cargarCategoria(List<Categoria> categoria) {
+//        cmbCategoria.removeAllItems();
+//        for(Categoria c : categoria){
+//            cmbCategoria.addItem(c);
+//        }
+//    }
     
     public String getTxtNombre() {
         return txtNombre.getText();
@@ -161,6 +170,8 @@ public class PlatilloVista extends javax.swing.JFrame {
         jLabel4.setText("CANTIDAD");
 
         jLabel5.setText("ID CATEGORIA");
+
+        cmbCategoria.addActionListener(this::cmbCategoriaActionPerformed);
 
         btnCrear.setText("INSERTAR");
 
@@ -261,6 +272,10 @@ public class PlatilloVista extends javax.swing.JFrame {
     private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnActualizarActionPerformed
+
+    private void cmbCategoriaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbCategoriaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbCategoriaActionPerformed
 
     /**
      * @param args the command line arguments

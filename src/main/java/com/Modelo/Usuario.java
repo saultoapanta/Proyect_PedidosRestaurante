@@ -1,4 +1,3 @@
-
 package com.Modelo;
 
 import com.Controlador.ConexionBDD;
@@ -7,9 +6,12 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Types;
 import java.util.ArrayList;
+import javax.swing.JOptionPane;
 
 public class Usuario {
+
     private int idEmpleado;
     private String nombre;
     private String rol;
@@ -69,20 +71,20 @@ public class Usuario {
 
     @Override
     public String toString() {
-        return  "nombre :" + nombre + ", rol :" + rol ;
+        return "nombre :" + nombre + ", rol :" + rol;
     }
-    
+
     ConexionBDD conectar = new ConexionBDD();
     Connection conectado = (Connection) conectar.conectar();
     PreparedStatement ejecutar;
     ResultSet resultado;
- 
+
     public ArrayList<Usuario> obtenerEmpleado() {
         ArrayList<Usuario> lregistros = new ArrayList<>();
         String sentenciaSQL = "{call sp_ObtenerUsuario()}";
-        try (CallableStatement ejecuta = conectado.prepareCall(sentenciaSQL)){
+        try (CallableStatement ejecuta = conectado.prepareCall(sentenciaSQL)) {
             ResultSet res = ejecuta.executeQuery();
- 
+
             while (res.next()) {
                 Usuario m = new Usuario();
                 m.setIdEmpleado(res.getInt("idEmpleado"));
@@ -95,10 +97,52 @@ public class Usuario {
             res.close();
             ejecuta.close();
             conectado.close();
- 
+
         } catch (SQLException e) {
             System.out.println("------" + e);
         }
         return lregistros;
+    }
+
+    public int comprobarCredencialesSp() {
+        boolean esvalido = false;
+        String sentenciaSQL = "{call sp_validar_login(?, ?, ?, ?, ?, ?)}";
+
+        try (CallableStatement ejecutar = conectado.prepareCall(sentenciaSQL)) {
+
+            ejecutar.setString(1, getUsuario());
+            ejecutar.setString(2, getClave());
+
+            ejecutar.registerOutParameter(3, Types.VARCHAR);
+            ejecutar.registerOutParameter(4, Types.BOOLEAN);
+            ejecutar.registerOutParameter(5, Types.VARCHAR);
+            ejecutar.registerOutParameter(6, Types.INTEGER);
+
+            // 3. Ejecutar el Stored Procedure
+            ejecutar.execute();
+
+            // 4. Recuperar la Primary Key recién insertada
+            String mensaje = ejecutar.getString(3);
+            boolean esValido = ejecutar.getBoolean(4);
+            String rol = ejecutar.getString(5);
+            int idUsuario = ejecutar.getInt(6);
+            
+
+            if (esValido) {
+                this.setIdEmpleado(idEmpleado);
+                System.out.println("Login OK.");
+                return 1;
+            } else {
+                JOptionPane.showMessageDialog(null, mensaje);
+                return 0;
+            }
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null,
+                    "Comuníquese con el Administrador para solicitar ayuda.");
+            System.err.println("Error en el conector MySQL JDBC: " + e.getMessage());
+        }
+
+        return 0;
     }
 }

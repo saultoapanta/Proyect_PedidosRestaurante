@@ -59,12 +59,8 @@ public class OrdenControlador {
 
             int idOrdenGenerado = modelo.insertarOrdenSP(modelo);
 
-
             if (idOrdenGenerado > 0) {
 
-
-//                vista.limpiarTabla();
-//                vista.setTxtSubtotal("0.00");
                 vista.setTxtDescuento("0.000");
                 vista.setTxtTotal("0.000");
                 vista.setSpnnCantidad(1);

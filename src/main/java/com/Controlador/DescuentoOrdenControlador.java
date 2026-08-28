@@ -27,7 +27,7 @@ public class DescuentoOrdenControlador {
 
     public void agregarOrdenDetalleTabla() {
         int cantidad = vista.getSpnnCantidad();
-        int categoria = vista.getCategoriaSeleccionada(); // getCategoriaSeleccionada();
+        Categoria categoria = vista.getCategoriaSeleccionada();
         Platillo platillo = vista.getPlatilloSeleccionado();
 
         int stockDisponible = platillo.getCantidad();
@@ -37,34 +37,20 @@ public class DescuentoOrdenControlador {
             return;
         }
 
-//        if (cantidad > 0 && categoria != null && platillo != null) {
-//
-//            String nombre = platillo.getNombre();
-//            double precio = platillo.getPrecio();
-//            double subtotal = cantidad * precio;
-//
-//            int sigNum = vista.getModelo().getRowCount() + 1;
-//            vista.agregarFilaTabla(sigNum, nombre, precio, cantidad, subtotal, categoria.getNombre());
-//
-//            double subtotalAc = calcularSubtotal();
-//            vista.setTxtSubtotal(subtotalAc);
-//
-//            aplicarDescuento();
-//            vista.setSpnnCantidad(1);
         if (cantidad > 0) {
+
             String nombre = platillo.getNombre();
             double precio = platillo.getPrecio();
             double subtotal = cantidad * precio;
 
             int sigNum = vista.getModelo().getRowCount() + 1;
-            //vista.agregarFilaTabla(sigNum, nombre, precio, cantidad, subtotal, categoria.getNombre());
+            vista.agregarFilaTabla(sigNum, nombre, precio, cantidad, subtotal, categoria.getNombre());
 
-            double subtotalAc = calcularSubtotal();
-           // vista.setTxtSubtotal(String.format(java.util.Locale.US, "%.3f", subtotalAc));
+//            double subtotalAc = calcularSubtotal();
+//            vista.setTxtSubtotal(subtotalAc);
 
             aplicarDescuento();
             vista.setSpnnCantidad(1);
-
         }
     }
 

@@ -4,6 +4,7 @@ import com.Modelo.Categoria;
 import com.Modelo.Platillo;
 import com.Vista.DetalleOrdenVista;
 import java.util.ArrayList;
+import java.util.List;
 
 public class CategoriaControlador {
 
@@ -30,51 +31,29 @@ public class CategoriaControlador {
         lcateg = modelo.obtenerCategorias();
 
         for (Categoria c : lcateg) {
-            vista.getCmbCategoria().addItem(c.getNombre());
+            vista.setCmbCategoria(c);
+        }
+    }
+
+    public void cargarProductosCate() {
+        Categoria categoria = vista.getCategoriaSeleccionada();
+        vista.getCmbProducto().removeAllItems();
+
+        if (categoria != null) {
+            Platillo pla = new Platillo();
+            lProducto = pla.PlatillosCategorias(categoria.getIdCate());
+            for(Platillo p : lProducto){
+                vista.getCmbProducto().addItem(p);
+                
+            }
         }
     }
     
-//    public void cargarProductosCate() {
-//        vista.getCmbProducto().removeAllItems();
-//        int pos = vista.getCmbCategoria().getSelectedIndex();
-//
-//        if (pos >= 0 && lcateg != null && pos < lcateg.size()) {
-//            int idCategoria = lcateg.get(pos).getIdCate();
-//
-//            Platillo mplatillo = new Platillo();
-//            lProducto = mplatillo.PlatillosCategorias(idCategoria);
-//
-//            if (lProducto != null) {
-//                for (Platillo p : lProducto) {
-//                    vista.getCmbProducto().addItem(p.getNombre());
-//
-//                }
-//            }
-//        }
-//    }
-    
-//    public void cargarCategoria() {
-//        lcateg = modelo.obtenerCategorias();
-//        vista.cargarCategoria(lcateg);
-//    }
-    
-    public void cargarProductosCate() {
-        int categoriaSeleccionada = vista.getCategoriaSeleccionada();
-
-            if (categoriaSeleccionada > -1 && lcateg != null && categoriaSeleccionada < lcateg.size()) {
-                Categoria categoria = lcateg.get(categoriaSeleccionada);
-                Platillo mplatillo = new Platillo();
-                lProducto = mplatillo.PlatillosCategorias(categoria.getIdCate());
-                vista.cargarPlatillo(lProducto); 
-            }
-    }
-
     public void cargarCantidadPrecio() {
-        int pos = vista.getCmbProducto().getSelectedIndex();
-        if (pos >= 0 && lProducto != null && pos < lProducto.size()) {
-            Platillo p = lProducto.get(pos);
-            vista.setTxtPrecio(String.valueOf(p.getPrecio()));
-            vista.setTxtCantidad(String.valueOf(p.getCantidad()));
+        Platillo pos = vista.getPlatilloSeleccionado();
+        if (pos != null) {
+            vista.setTxtPrecio(String.valueOf(pos.getPrecio()));
+            vista.setTxtCantidad(String.valueOf((int) pos.getCantidad()));
         }
     }
 }

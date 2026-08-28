@@ -81,7 +81,7 @@ public class Platillo {
 
     @Override
     public String toString() {
-        return "nombre: " + nombre + " precio: " + precio + "cantidad: " + cantidad;
+        return nombre;
     }
 
     ConexionBDD conectar = new ConexionBDD();

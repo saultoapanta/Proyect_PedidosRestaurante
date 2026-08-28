@@ -29,23 +29,21 @@ public class MenuVista extends javax.swing.JFrame {
         this.bntGestionProducto = bntGestionProducto;
     }
 
-    public JButton getjButton2() {
-        return jButton2;
+    public JButton getBtnSalir() {
+        return btnSalir;
     }
 
-    public void setjButton2(JButton jButton2) {
-        this.jButton2 = jButton2;
+    public void setBtnSalir(JButton btnSalir) {
+        this.btnSalir = btnSalir;
     }
 
-    public JButton getjButton3() {
-        return jButton3;
+    public JButton getBtnTomarOrden() {
+        return btnTomarOrden;
     }
 
-    public void setjButton3(JButton jButton3) {
-        this.jButton3 = jButton3;
+    public void setBtnTomarOrden(JButton btnTomarOrden) {
+        this.btnTomarOrden = btnTomarOrden;
     }
-
-    
     
     /**
      * This method is called from within the constructor to initialize the form.
@@ -57,18 +55,19 @@ public class MenuVista extends javax.swing.JFrame {
     private void initComponents() {
 
         bntGestionProducto = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        btnTomarOrden = new javax.swing.JButton();
+        btnSalir = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         bntGestionProducto.setText("GESTION PRODUCTO");
 
-        jButton2.setText("jButton2");
+        btnTomarOrden.setText("TOMAR ORDEN");
 
-        jButton3.setText("jButton3");
+        btnSalir.setText("salir");
 
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 3, 24)); // NOI18N
         jLabel1.setText("MENU");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -76,32 +75,35 @@ public class MenuVista extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
+                .addGap(137, 137, 137)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(137, 137, 137)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jButton3)
-                            .addComponent(bntGestionProducto)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jButton2)
-                                .addGap(25, 25, 25))))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(163, 163, 163)
-                        .addComponent(jLabel1)))
+                    .addComponent(bntGestionProducto)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(btnSalir)
+                        .addGap(40, 40, 40)))
                 .addContainerGap(115, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addGap(152, 152, 152))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(btnTomarOrden)
+                        .addGap(132, 132, 132))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(16, 16, 16)
+                .addGap(33, 33, 33)
                 .addComponent(jLabel1)
-                .addGap(71, 71, 71)
+                .addGap(30, 30, 30)
                 .addComponent(bntGestionProducto)
                 .addGap(18, 18, 18)
-                .addComponent(jButton2)
+                .addComponent(btnTomarOrden)
                 .addGap(18, 18, 18)
-                .addComponent(jButton3)
-                .addContainerGap(80, Short.MAX_VALUE))
+                .addComponent(btnSalir)
+                .addContainerGap(88, Short.MAX_VALUE))
         );
 
         pack();
@@ -134,8 +136,8 @@ public class MenuVista extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton bntGestionProducto;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
+    private javax.swing.JButton btnSalir;
+    private javax.swing.JButton btnTomarOrden;
     private javax.swing.JLabel jLabel1;
     // End of variables declaration//GEN-END:variables
 }
