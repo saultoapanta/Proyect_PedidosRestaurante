@@ -120,17 +120,17 @@ public class Usuario {
 
             // 3. Ejecutar el Stored Procedure
             ejecutar.execute();
-
-            // 4. Recuperar la Primary Key recién insertada
+            
             String mensaje = ejecutar.getString(3);
             boolean esValido = ejecutar.getBoolean(4);
             String rol = ejecutar.getString(5);
+            // 4. Recuperar la Primary Key recién insertada
             int idUsuario = ejecutar.getInt(6);
             
 
             if (esValido) {
                 this.setIdEmpleado(idEmpleado);
-                System.out.println("Login OK.");
+                this.setRol(rol);
                 return 1;
             } else {
                 JOptionPane.showMessageDialog(null, mensaje);

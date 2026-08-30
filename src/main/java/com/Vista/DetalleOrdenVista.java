@@ -14,6 +14,7 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JRadioButton;
 import javax.swing.JSpinner;
+import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
@@ -38,9 +39,8 @@ public class DetalleOrdenVista extends javax.swing.JFrame {
         }
     };
 
-    private List<Categoria> categorias;
-    private List<Platillo> platillos;
     private DescuentoOrdenControlador control;
+    private Usuario usuarioLogueado;
 
     public DetalleOrdenVista() {
         initComponents();
@@ -387,8 +387,8 @@ public class DetalleOrdenVista extends javax.swing.JFrame {
 
     private void btnMasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMasActionPerformed
 //        if (control != null) {
- //           control.agregarOrdenDetalleTabla();
-  //      }
+        //           control.agregarOrdenDetalleTabla();
+        //      }
     }//GEN-LAST:event_btnMasActionPerformed
 
 //    public static void main(String args[]) {
@@ -421,42 +421,10 @@ public class DetalleOrdenVista extends javax.swing.JFrame {
         this.control = control;
     }
 
-//    public void cargarCategoria(List<Categoria> categorias) {
-//        this.categorias = categorias;
-//        cmbCategoria.removeAllItems();
-//        for (Categoria c : categorias) {
-//            cmbCategoria.addItem(c.getNombre());
-//        }
-//    }
-    
-//    public void cargarPlatillo(List<Platillo> platillo) {
-//        this.platillos = platillo;
-//        cmbProducto.removeAllItems();
-//        for (Platillo p : platillo) {
-//            cmbProducto.addItem(p.getNombre());
-//        }
-//    }
-
-//    public Categoria getCategoriaSeleccionada() {
-//        int id = cmbCategoria.getSelectedIndex();
-//        if (id < 0 || categorias == null) {
-//            return null;
-//        }
-//        return categorias.get(id);
-//    }
-
     public Categoria getCategoriaSeleccionada() {
         return (Categoria) cmbCategoria.getSelectedItem();
     }
 
-//    public Platillo getPlatilloSeleccionado() {
-//        int id = cmbProducto.getSelectedIndex();
-//        if (id < 0 || platillos == null) {
-//            return null;
-//        }
-//        return platillos.get(id);
-//    }
-    
     public Platillo getPlatilloSeleccionado() {
         return (Platillo) cmbProducto.getSelectedItem();
     }
@@ -530,7 +498,7 @@ public class DetalleOrdenVista extends javax.swing.JFrame {
     }
 
     public void setCmbCategoria(Categoria ca) {
-        this.cmbCategoria.addItem(ca);    
+        this.cmbCategoria.addItem(ca);
     }
 
     public JComboBox<Platillo> getCmbProducto() {
@@ -622,12 +590,17 @@ public class DetalleOrdenVista extends javax.swing.JFrame {
         return cmbMesa;
     }
 
-//    public void cargarMesa(List<Mesa> mesa) {
-//        cmbMesa.removeAllItems();
-//        for (Mesa m : mesa) {
-//            cmbMesa.addItem(m);
-//        }
-//    }
+    public String getTblaDetalleProd() {
+        return tblaDetalleProd.getName();
+    }
+    
+    public Usuario getUsuarioLogueado() {
+        return usuarioLogueado;
+    }
+
+    public void setUsuarioLogueado(Usuario u) {
+        this.usuarioLogueado = u;
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnGuardar;

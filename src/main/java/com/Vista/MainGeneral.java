@@ -26,6 +26,7 @@ public class MainGeneral {
         Categoria modeloCate = new Categoria();
         DetalleOrden modelo = new DetalleOrden();
         
+        
         DetalleOrdenVista vista = new DetalleOrdenVista();
         
         MesaControlador controlMesa = new MesaControlador(modelom, vista);

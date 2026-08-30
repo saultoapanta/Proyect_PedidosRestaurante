@@ -4,12 +4,16 @@ import com.Modelo.Categoria;
 import com.Modelo.DescuentoEmpleado;
 import com.Modelo.DescuentoFrecuente;
 import com.Modelo.DescuentoOrden;
+import com.Modelo.DetalleOrden;
 import com.Modelo.Platillo;
 import com.Vista.DetalleOrdenVista;
+import java.util.ArrayList;
+import java.util.List;
 import javax.swing.JOptionPane;
 
 public class DescuentoOrdenControlador {
 
+    private List<DetalleOrden> lineasOrden = new ArrayList<>();
     private DetalleOrdenVista vista;
     private Platillo modelo;
 
@@ -46,8 +50,11 @@ public class DescuentoOrdenControlador {
             int sigNum = vista.getModelo().getRowCount() + 1;
             vista.agregarFilaTabla(sigNum, nombre, precio, cantidad, subtotal, categoria.getNombre());
 
-//            double subtotalAc = calcularSubtotal();
-//            vista.setTxtSubtotal(subtotalAc);
+            DetalleOrden linea = new DetalleOrden();
+            linea.setCantidad(cantidad);
+            linea.setSubtotal(subtotal);
+            linea.setProducto(platillo);
+            lineasOrden.add(linea);
 
             aplicarDescuento();
             vista.setSpnnCantidad(1);
@@ -76,6 +83,14 @@ public class DescuentoOrdenControlador {
         vista.setTxtDescuento(String.format("%.2f", montodescuento));
         vista.setTxtSubtotal(subtotal);
         vista.setTxtTotal(String.format("%.2f", total));
+    }
+
+    public List<DetalleOrden> getLineasOrden() {
+        return lineasOrden;
+    }
+
+    public void limpiarLineasOrden() {
+        lineasOrden.clear();
     }
 
     private double calcularSubtotal() {
