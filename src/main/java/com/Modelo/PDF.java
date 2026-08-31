@@ -32,7 +32,7 @@ public class PDF {
             document.add(paragraph);
 
             //(Fuente monoespaciada) para alinear las columnas de texto
-            Font fontContenido = FontFactory.getFont(FontFactory.COURIER, 10, BaseColor.DARK_GRAY);
+            Font fontContenido = FontFactory.getFont(FontFactory.COURIER, 10, BaseColor.BLACK);
 
             Paragraph paragraph1 = new Paragraph(contenido, fontContenido);
             paragraph1.setSpacingBefore(15);

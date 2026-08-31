@@ -1,4 +1,6 @@
 create database restaurante;
+
+-- CATEGORIA----------------------------------------------------------
 create table categoria (
     idcateg int auto_increment primary key,
     nombre_cate varchar(10) not null
@@ -27,7 +29,7 @@ ALTER TABLE platillo ADD COLUMN idCateg INT;  1° paso agregar la columna
 ALTER TABLE platillo ADD CONSTRAINT fk_categoria FOREIGN KEY (idCateg) REFERENCES categoria(idCateg);  2° agregar la FK
 */
 
--- ----------------------------------------------------------------------------------------------------------------------------
+-- ------PLATILLO----------------------------------------------------------------------------------------------------------------------
 drop table if exists platillo;
 create table platillo (
     idplatillo int auto_increment primary key,
@@ -60,7 +62,6 @@ select p.nombre, p.precio, p.disponible, c.nombre_cate
 from platillo p 
 join categoria c on p.idcateg = c.idcateg;
 
-select * from platillo where idcateg = 2; -- postres
 select * from platillo;
  
 drop procedure if exists sp_InsertarPlatillos; 
@@ -89,13 +90,14 @@ DELIMITER ;
 -- actualizar el platillo
 DROP PROCEDURE IF EXISTS sp_ActualizarPlatillo;
 DELIMITER //
-CREATE PROCEDURE sp_ActualizarPlatillo(IN v_idPlatillo INT, IN v_nombre VARCHAR(100), IN v_precio DECIMAL(10,2), IN v_cantidad INT, OUT v_filasAfectadas INT)BEGIN
+CREATE PROCEDURE sp_ActualizarPlatillo(IN p_idPlatillo INT, IN p_nombre VARCHAR(100), IN p_precio DECIMAL(10,2), IN p_cantidad INT, in p_idCateg int, OUT p_filasAfectadas INT)BEGIN
     UPDATE platillo
-    SET nombre = v_nombre,
-        precio = v_precio,
-        cantidad = v_cantidad
-    WHERE idplatillo = v_idPlatillo;
-    SET v_filasAfectadas = ROW_COUNT();
+    SET nombre = p_nombre,
+        precio = p_precio,
+        cantidad = p_cantidad,
+        idcateg = p_idCateg
+    WHERE idplatillo = p_idPlatillo;
+    SET p_filasAfectadas = ROW_COUNT();
 END //
 DELIMITER ;
 
@@ -110,10 +112,22 @@ BEGIN
 END //
 DELIMITER ;
 
--- -----------------------------------------------------------------------------------------------------------------------------------------
--- empleado/mesero
-truncate empleado;
-select*from empleado;
+-- actualizar estado 
+drop procedure if exists  sp_EstadoPlatillo;
+DELIMITER //
+CREATE PROCEDURE sp_EstadoPlatillo(IN p_idPlatillo INT, IN p_estado VARCHAR(20), OUT p_filasAfectadas INT)
+BEGIN
+    UPDATE platillo
+    SET estado = p_estado
+    WHERE idplatillo = p_idPlatillo;
+
+    SET p_filasAfectadas = ROW_COUNT();
+END//
+DELIMITER ;
+
+-- -----USUARIO------------------------------------------------------------------------------------------------------------------------------------
+-- usuario
+select*from usuario;
 CREATE TABLE usuario (
     idEmpleado INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(30) NOT NULL,
@@ -130,7 +144,7 @@ VALUES
 	('María Torres', 'mesero', 'mtorres', '12345'),
 	('Jorge Ramírez', 'mesero', 'jramirez', '12345');
 
-select*from empleado;
+select*from usuario;
 
 -- ontener usuario en vez de slect*from ;
 DELIMITER //
@@ -141,6 +155,39 @@ BEGIN
 END //
 DELIMITER ;
 
+-- sp para login 
+drop procedure if exists sp_validar_login;
+DELIMITER //
+CREATE PROCEDURE sp_validar_login(IN p_usuario VARCHAR(30), IN p_clave VARCHAR(100), OUT p_mensaje VARCHAR(100), OUT p_es_valido BOOLEAN, OUT p_rol VARCHAR(20), OUT p_idUsuario int)
+BEGIN
+    DECLARE v_rol VARCHAR(20) DEFAULT NULL;
+	DECLARE v_id INT DEFAULT NULL;
+
+    -- Validar credenciales para usuarios con rol 'cajero' o 'mesero'
+    SELECT idEmpleado, rol INTO v_id, v_rol
+    FROM usuario
+    WHERE usuario = p_usuario 
+      AND clave = p_clave 
+      AND LOWER(rol) IN ('admin', 'mesero')
+    LIMIT 1;
+
+    -- Evaluación del resultado
+    IF v_rol IS NOT NULL THEN
+        SET p_mensaje = CONCAT('Inicio de sesión exitoso. Bienvenido(a) [', v_rol, '].');
+        SET p_es_valido = TRUE;
+        SET p_rol = v_rol;
+        SET p_idUsuario = v_id;
+    ELSE
+        SET p_mensaje = 'No posee credenciales válidas';
+        SET p_es_valido = FALSE;
+        SET p_rol = NULL;
+        SET p_idUsuario = NULL;
+    END IF;
+END //
+
+DELIMITER ;
+
+-- --------ORDEN---------------------------------------------------------------------------------------------------
 -- tabla orden 
 CREATE TABLE orden (
     id_orden INT AUTO_INCREMENT PRIMARY KEY,
@@ -163,6 +210,19 @@ VALUES
 ('Delivery', 25.00, 'DescuentoFrecuente', 5.00, 20.00, 4, 4);
 select*from orden;
 
+-- sp para insertar en la bdd
+DELIMITER //
+create procedure sp_insertarOrden(in p_estado varchar(20), in p_subtotal decimal(10,2), in p_tipoDescuento varchar(30), in p_montoDescuento decimal(10,2), in p_total decimal(10,2), in p_idEmpleado int, in p_idMesa int, out p_idOrden int)
+BEGIN
+    INSERT INTO orden (estado, subtotal, tipo_descuento, monto_descuento, total, idEmpleado, id_mesa)
+    values(p_estado, p_subtotal, p_tipoDescuento, p_montoDescuento, p_total, p_idEmpleado, p_idMesa);
+
+    set p_idOrden = LAST_INSERT_ID();
+
+end// 
+DELIMITER ;
+
+-- ------------DETALLE ORDEN----------------------------------------------------------------------------------------------------------------
 -- tabla detalle orden 
 CREATE TABLE detalle_orden (
     id_detalle INT AUTO_INCREMENT PRIMARY KEY,
@@ -180,8 +240,25 @@ VALUES
 (2, 17.00, 'Sin cebolla', 1, 1),	
 (1, 6.00, NULL, 2, 2),
 (2, 11.00, 'Extra queso', 3, 7);
+select*from detalle_orden;
+
+-- sp detalle orden
+DELIMITER //
+CREATE PROCEDURE sp_InsertarDetalleOrden(IN p_cantidad INT, IN p_subtotal DECIMAL(10,2), IN p_notas VARCHAR(255), IN p_idOrden INT,IN p_idPlatillo INT, OUT p_idDetalleGenerado INT)
+BEGIN
+    INSERT INTO detalle_orden (cantidad, subtotal, notas_preparacion, id_orden, idPlatillo)
+    VALUES (p_cantidad, p_subtotal, p_notas, p_idOrden, p_idPlatillo);
+ 
+    SET p_idDetalleGenerado = LAST_INSERT_ID();
+END //
+DELIMITER ;
+
+select*from detalle_orden;
 
 
+
+-- ------MESA------------------------------------------------------------------------------
+-- tabla mesa
 CREATE TABLE mesa(
 id_mesa int auto_increment primary key,
 numero_mesa int not null,
@@ -202,11 +279,38 @@ BEGIN
     FROM mesa;
 END //
 DELIMITER ;
-select*from mesa;
-
-select*from platillo;
 
 
+-- ------------------AUDITORIA--------------------------------------------------------------
+-- trigger de auditoria 
+drop table audit_platillo;
+create table audit_platillo (
+    id_auditoria int auto_increment primary key,
+    id_platillo int not null,
+    nombre_platillo varchar(100),
+    precio_anterior decimal(10,2),
+    precio_nuevo decimal(10,2),
+    cantidad_anterior int,
+    cantidad_nueva int,
+    fecha_cambio datetime default current_timestamp
+);
+
+drop trigger if exists trg_audit_platillo_update;
+delimiter //
+create trigger trg_audit_platillo_update
+after update on platillo
+for each row
+begin
+    -- se dispara si cambio el precio o la cantidad
+    if (old.precio = new.precio) or (old.cantidad = new.cantidad) then
+        insert into audit_platillo (id_platillo,nombre_platillo,precio_anterior,precio_nuevo,cantidad_anterior,cantidad_nueva,fecha_cambio)
+        
+        values (old.idplatillo, old.nombre,old.precio,new.precio,old.cantidad,new.cantidad,now());
+    end if;
+end //
+delimiter ;
+
+select *from audit_platillo;
 
 
 
@@ -234,3 +338,6 @@ JOIN platillo p ON d.idPlatillo = p.idPlatillo;
 
 select*from producto;
 alter table producto add column cantidad int default 0;
+
+select*from detalle_orden;
+select*from orden;
