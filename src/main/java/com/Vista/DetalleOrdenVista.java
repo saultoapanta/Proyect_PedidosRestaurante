@@ -16,6 +16,7 @@ import javax.swing.JComboBox;
 import javax.swing.JRadioButton;
 import javax.swing.JSpinner;
 import javax.swing.JTable;
+import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
@@ -388,7 +389,9 @@ public class DetalleOrdenVista extends javax.swing.JFrame {
     }//GEN-LAST:event_txtNombreActionPerformed
 
     private void btnMasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMasActionPerformed
-
+        if (control != null) {
+            control.agregarOrdenDetalleTabla();
+        }
     }//GEN-LAST:event_btnMasActionPerformed
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
@@ -609,6 +612,12 @@ public class DetalleOrdenVista extends javax.swing.JFrame {
     public void setTblaDetalleProd(JTable tblaDetalleProd) {
         this.tblaDetalleProd = tblaDetalleProd;
     }
+
+    public String getTxtaNotasPre() {
+        return txtaNotasPre.getText();
+    }
+    
+    
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

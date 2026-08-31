@@ -3,6 +3,7 @@ package com.Controlador;
 import com.Modelo.DetalleOrden;
 import com.Modelo.Mesa;
 import com.Modelo.Orden;
+import com.Modelo.Platillo;
 import com.Modelo.Usuario;
 import com.Vista.DetalleOrdenVista;
 import java.util.List;
@@ -13,6 +14,7 @@ public class OrdenControlador {
     private Orden modelo;
     private DetalleOrdenVista vista;
     private DescuentoOrdenControlador controlDetalle;
+    private DetalleOrden detalle;
 
     public OrdenControlador() {
     }
@@ -44,16 +46,9 @@ public class OrdenControlador {
             JOptionPane.showMessageDialog(null, "Debe seleccionar una mesa.");
             return -1;
         }
-        
+
         if (vista.getModelo().getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Agregue al menos un producto antes de guardar.-------------");
-            return -1;
-        }
-
-        List<DetalleOrden> lineas = controlDetalle.getLineasOrden();
-        if (lineas.isEmpty()) {
-            System.out.println("--------------"+controlDetalle.getLineasOrden());
-            JOptionPane.showMessageDialog(null, "Agregue al menos un producto antes de guardar.************");
             return -1;
         }
 

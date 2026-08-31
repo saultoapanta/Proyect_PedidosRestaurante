@@ -74,13 +74,6 @@ public class PlatilloVista extends javax.swing.JFrame {
     }
     
     
-//    public void cargarCategoria(List<Categoria> categoria) {
-//        cmbCategoria.removeAllItems();
-//        for(Categoria c : categoria){
-//            cmbCategoria.addItem(c);
-//        }
-//    }
-    
     public String getTxtNombre() {
         return txtNombre.getText();
     }
@@ -132,6 +125,12 @@ public class PlatilloVista extends javax.swing.JFrame {
     public void setBtnInactivo(JButton btnInactivo) {
         this.btnInactivo = btnInactivo;
     }
+
+    public JButton getBtnVolver() {
+        return btnVolver;
+    }
+    
+    
     
     /**
      * This method is called from within the constructor to initialize the form.
@@ -157,6 +156,7 @@ public class PlatilloVista extends javax.swing.JFrame {
         btnActualizar = new javax.swing.JButton();
         btnInactivo = new javax.swing.JButton();
         bntActivo = new javax.swing.JButton();
+        btnVolver = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -195,6 +195,8 @@ public class PlatilloVista extends javax.swing.JFrame {
 
         bntActivo.setText("ACTIVAR");
 
+        btnVolver.setText("volver");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -227,6 +229,10 @@ public class PlatilloVista extends javax.swing.JFrame {
                         .addGap(170, 170, 170)
                         .addComponent(jLabel1)))
                 .addContainerGap(49, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(btnVolver)
+                .addGap(20, 20, 20))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -263,7 +269,9 @@ public class PlatilloVista extends javax.swing.JFrame {
                         .addComponent(bntActivo)))
                 .addGap(26, 26, 26)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 171, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(38, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 28, Short.MAX_VALUE)
+                .addComponent(btnVolver)
+                .addGap(15, 15, 15))
         );
 
         pack();
@@ -307,6 +315,7 @@ public class PlatilloVista extends javax.swing.JFrame {
     private javax.swing.JButton btnActualizar;
     private javax.swing.JButton btnCrear;
     private javax.swing.JButton btnInactivo;
+    private javax.swing.JButton btnVolver;
     private javax.swing.JComboBox<Categoria> cmbCategoria;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;

@@ -2,6 +2,7 @@ package com.Controlador;
 
 import com.Modelo.Categoria;
 import com.Modelo.Platillo;
+import com.Vista.MenuVista;
 import com.Vista.PlatilloVista;
 import java.util.ArrayList;
 
@@ -12,6 +13,7 @@ public class PlatilloControlador {
     private PlatilloVista vista;
     private int idPlatillo = -1;
     private ArrayList<Categoria> lcateg;
+    private MenuVista menuvista;
 
     public PlatilloControlador() {
     }
@@ -62,18 +64,11 @@ public class PlatilloControlador {
         String cantidad = vista.getTxtCantidad();
         Categoria cateId = vista.getCategoriaSeleccionada();
         Categoria estado = vista.getCategoriaSeleccionada();
+        
 
+        int idGenerado = modelo.insertarPatilloSP(modelo, cateId.getIdCate());
         if (!nombre.isEmpty() && !preciotx.isEmpty() && !cantidad.isEmpty() && cateId != null) {
-
-            Double precio = Double.valueOf(preciotx);
-            modelo.setNombre(nombre);
-            modelo.setPrecio(precio);
-            modelo.setCantidad(Integer.parseInt(cantidad));
-            modelo.setCategoria(cateId);
-
-            int idGenerado = modelo.insertarPatilloSP(modelo, cateId.getIdCate());
-            int sigNum = vista.getModelo().getRowCount() + 1;
-            vista.agregarFilaTabla(sigNum, nombre, precio, Integer.parseInt(cantidad), estado.getNombre(), estado.getNombre());
+            modelo.setIdPlatillo(idGenerado);
 
             cargarDatosTabla();
             vista.setTxtNombre("");
@@ -84,11 +79,10 @@ public class PlatilloControlador {
     public void cargarDatosTabla() {
         vista.getTblPlatillo().getRowCount();
         vista.getModelo().setRowCount(0);
-        int cont = 1;
 
         ArrayList<String[]> lregistro = modelo.obtenerPlatillo();
         for (String[] p : lregistro) {
-            vista.agregarFilaTabla(cont++, p[1], Double.parseDouble(p[2]), Integer.parseInt(p[3]), p[4], p[5]);
+            vista.agregarFilaTabla(Integer.parseInt(p[0]), p[1], Double.parseDouble(p[2]), Integer.parseInt(p[3]), p[4], p[5]);
         }
     }
 
@@ -167,11 +161,16 @@ public class PlatilloControlador {
     public void habilitarPlatillo() {
         cambiarEstado("Activo");
     }
+    
+    public void volver(){
+        if (menuvista != null) {
+            menuvista.setVisible(true);
+        }
+        vista.dispose();
+        
+    }
 
     public void iniciar() {
-//        Categoria c = new Categoria();
-//        ArrayList<Categoria> categorias = c.obtenerCategorias();
-//        vista.cargarCategoria(categorias);
 
         cargarCategoria();
         this.cargarDatosTabla();
@@ -180,6 +179,9 @@ public class PlatilloControlador {
         vista.getTblPlatillo().getSelectionModel().addListSelectionListener(e -> seleccionarFila());
         vista.getBtnInactivo().addActionListener(e -> inhabilitarPlatillo());
         vista.getBntActivo().addActionListener(e -> habilitarPlatillo());
+        
+        vista.getBtnVolver().addActionListener(e->volver());
+        
         vista.setVisible(true);
     }
 }

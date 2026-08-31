@@ -106,21 +106,19 @@ public class UsuarioControlador {
         MesaControlador controlMesa = new MesaControlador(modelom, ordenVista);
         CategoriaControlador controlCate = new CategoriaControlador(modeloCate, ordenVista);
         DescuentoOrdenControlador controlDet = new DescuentoOrdenControlador(ordenVista, platilloMod);
-        OrdenControlador controlOrden = new OrdenControlador(modeloOrden, ordenVista,controlDet);
+        OrdenControlador controlOrden = new OrdenControlador(modeloOrden, ordenVista, controlDet);
         DetalleOrdenControlador controlDetalleOrden = new DetalleOrdenControlador(ordenVista);
         PDFControlador controlPdf = new PDFControlador(new PDF(), ordenVista);
 
         ordenVista.setControlador(controlDet);
-        ordenVista.getBtnMas().addActionListener(e -> controlDet.agregarOrdenDetalleTabla());
 
         ordenVista.getBtnGuardar().addActionListener(e -> {
             int idOrdenGenerado = controlOrden.guardarOrden();
 
             if (idOrdenGenerado > 0) {
-                List<DetalleOrden> lineas = controlDet.getLineasOrden();
-                String notas = ordenVista.getTblaDetalleProd();
+                String notas = ordenVista.getTxtaNotasPre();
 
-                controlDetalleOrden.guardarDetalles(lineas, idOrdenGenerado, notas);
+                controlDetalleOrden.guardarDetalles(idOrdenGenerado, notas);
 
                 controlPdf.guardarPDF(); // se genera solo aquí, tras guardar exitosamente
 

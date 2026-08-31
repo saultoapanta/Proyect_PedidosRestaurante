@@ -34,7 +34,7 @@ public class MenuControlador {
         PlatilloVista vista = new PlatilloVista();
         PlatilloControlador control = new PlatilloControlador(modelo, vista);
         control.iniciar();
-
+        
         vista.setVisible(true);
         this.vistam.dispose();
     }
@@ -59,18 +59,17 @@ public class MenuControlador {
         DetalleOrdenControlador controlDetalleOrden = new DetalleOrdenControlador(vista);
         PDFControlador controlPdf = new PDFControlador(new PDF(), vista);
  
-        vista.setControlador(controlDet);
-        vista.getBtnMas().addActionListener(e -> controlDet.agregarOrdenDetalleTabla());
+         vista.setControlador(controlDet);
  
         vista.getBtnGuardar().addActionListener(e -> {
             int idOrdenGenerado = controlOrden.guardarOrden();
  
             if (idOrdenGenerado > 0) {
-                List<DetalleOrden> lineas = controlDet.getLineasOrden();
-                String notas = vista.getTblaDetalleProd();
+                String notas = vista.getTxtaNotasPre();
  
-                controlDetalleOrden.guardarDetalles(lineas, idOrdenGenerado, notas);
+                controlDetalleOrden.guardarDetalles(idOrdenGenerado, notas);
  
+                controlPdf.guardarPDF();
                 controlPdf.guardarPDF();
                 vista.setTxtSubtotal(0.0);
                 vista.setTxtDescuento("0.00");
