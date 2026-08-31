@@ -1,73 +1,84 @@
 package com.Controlador;
 
+import com.Modelo.DetalleOrden;
 import com.Modelo.Mesa;
 import com.Modelo.Orden;
 import com.Modelo.Usuario;
 import com.Vista.DetalleOrdenVista;
+import java.util.List;
 import javax.swing.JOptionPane;
 
 public class OrdenControlador {
 
     private Orden modelo;
     private DetalleOrdenVista vista;
+    private DescuentoOrdenControlador controlDetalle;
 
     public OrdenControlador() {
     }
 
-    public OrdenControlador(Orden modelo, DetalleOrdenVista vista) {
+    public OrdenControlador(Orden modelo, DetalleOrdenVista vista, DescuentoOrdenControlador controlDetalle) {
         this.modelo = modelo;
         this.vista = vista;
+        this.controlDetalle = controlDetalle;
     }
 
-    public void guardarOrden() {
+    // Guarda solo la cabecera de la orden y devuelve el id generado
+    // (o -1 si algo falló / faltó validar).
+    public int guardarOrden() {
         Mesa mesa = vista.getMesaSeleccionada();
-        
-        //Usuario empleado = vista.getEmpleadoSeleccionado();
-        
+        Usuario mesero = vista.getUsuarioLogueado();
+
         String tipoDescuento = "No Aplica";
         if (vista.getRbtnEmpleado().isSelected()) {
             tipoDescuento = "Empleado";
         } else if (vista.getRbntFrecuente().isSelected()) {
             tipoDescuento = "Frecuente";
-        } else if (vista.getRbtNoaplica().isSelected()){
+        } else if (vista.getRbtNoaplica().isSelected()) {
             tipoDescuento = "No Aplica";
         }
+
+        String estadoSeleccionado = (String) vista.getCmbEstado();
+
+        if (mesa == null) {
+            JOptionPane.showMessageDialog(null, "Debe seleccionar una mesa.");
+            return -1;
+        }
         
-        String opcion = "";
-        if (vista.getCmbEstado().equals("Mesa")){
-            System.out.println("------------"+vista.getCmbEstado());
-            
+        if (vista.getModelo().getRowCount() == 0) {
+            JOptionPane.showMessageDialog(null, "Agregue al menos un producto antes de guardar.-------------");
+            return -1;
         }
 
-        String subtotalTx = vista.getTxtSubtotal();
-        String descuentoTx = vista.getTxtDescuento();
-        String totalTx = vista.getTxtTotal();
-        
-        if (vista.getModelo().getRowCount() > 0 && mesa != null) {
-
-            double subtotal = Double.parseDouble(subtotalTx);
-            double montoDescuento = Double.parseDouble(descuentoTx);
-            double total = Double.parseDouble(totalTx);
-            
-            modelo.setEstado("Mesa"); 
-            modelo.setSubtotal(subtotal);
-            modelo.setTipoDescuento(tipoDescuento);
-            modelo.setMontoDescuento(montoDescuento);
-            modelo.setTotal(total);
-            //modelo.setEmpleado(empleado);
-            modelo.setMesa(mesa);
-
-            int idOrdenGenerado = modelo.insertarOrdenSP(modelo);
-
-            if (idOrdenGenerado > 0) {
-
-                vista.setTxtDescuento("0.000");
-                vista.setTxtTotal("0.000");
-                vista.setSpnnCantidad(1);
-            }
-        } else {
-            JOptionPane.showMessageDialog(null, "ERROR, no se pudo guardar en la BDD");
+        List<DetalleOrden> lineas = controlDetalle.getLineasOrden();
+        if (lineas.isEmpty()) {
+            System.out.println("--------------"+controlDetalle.getLineasOrden());
+            JOptionPane.showMessageDialog(null, "Agregue al menos un producto antes de guardar.************");
+            return -1;
         }
+
+        double subtotal = Double.parseDouble(vista.getTxtSubtotal().replace(",", "."));
+        double montoDescuento = Double.parseDouble(vista.getTxtDescuento().replace(",", "."));
+        double total = Double.parseDouble(vista.getTxtTotal().replace(",", "."));
+
+        modelo.setEstado(estadoSeleccionado);
+        modelo.setSubtotal(subtotal);
+        modelo.setTipoDescuento(tipoDescuento);
+        modelo.setMontoDescuento(montoDescuento);
+        modelo.setTotal(total);
+        modelo.setMesero(mesero);
+        modelo.setMesa(mesa);
+
+        int idOrdenGenerado = modelo.insertarOrdenSP(modelo);
+
+        if (idOrdenGenerado > 0) {
+            modelo.setIdOrden(idOrdenGenerado);
+        }
+        return idOrdenGenerado;
+    }
+
+    public Orden getModelo() {
+        return modelo;
     }
 
 }

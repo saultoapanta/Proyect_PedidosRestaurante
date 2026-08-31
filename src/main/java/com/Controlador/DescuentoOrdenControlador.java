@@ -4,14 +4,19 @@ import com.Modelo.Categoria;
 import com.Modelo.DescuentoEmpleado;
 import com.Modelo.DescuentoFrecuente;
 import com.Modelo.DescuentoOrden;
+import com.Modelo.DetalleOrden;
 import com.Modelo.Platillo;
 import com.Vista.DetalleOrdenVista;
+import java.util.ArrayList;
+import java.util.List;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 public class DescuentoOrdenControlador {
 
     private DetalleOrdenVista vista;
     private Platillo modelo;
+    private List<DetalleOrden> lineasOrden = new ArrayList<>();
 
     public DescuentoOrdenControlador() {
     }
@@ -45,9 +50,6 @@ public class DescuentoOrdenControlador {
 
             int sigNum = vista.getModelo().getRowCount() + 1;
             vista.agregarFilaTabla(sigNum, nombre, precio, cantidad, subtotal, categoria.getNombre());
-
-//            double subtotalAc = calcularSubtotal();
-//            vista.setTxtSubtotal(subtotalAc);
 
             aplicarDescuento();
             vista.setSpnnCantidad(1);
@@ -89,6 +91,14 @@ public class DescuentoOrdenControlador {
             }
         }
         return sumaTotal;
+    }
+
+    public void agregarLinea(DetalleOrden detalle) {
+        this.lineasOrden.add(detalle);
+    }
+
+    public List<DetalleOrden> getLineasOrden() {
+        return this.lineasOrden;
     }
 
 }

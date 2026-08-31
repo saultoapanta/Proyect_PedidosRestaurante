@@ -96,7 +96,7 @@ public class Usuario {
             }
             res.close();
             ejecuta.close();
-            conectado.close();
+            
 
         } catch (SQLException e) {
             System.out.println("------" + e);
@@ -129,7 +129,8 @@ public class Usuario {
             
 
             if (esValido) {
-                this.setIdEmpleado(idEmpleado);
+                this.setIdEmpleado(idUsuario);
+                this.setRol(rol);
                 System.out.println("Login OK.");
                 return 1;
             } else {

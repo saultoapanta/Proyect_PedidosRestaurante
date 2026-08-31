@@ -5,6 +5,7 @@
 package com.Vista;
 
 import com.Controlador.DescuentoOrdenControlador;
+import com.Controlador.DetalleOrdenControlador;
 import com.Modelo.Categoria;
 import com.Modelo.Mesa;
 import com.Modelo.Platillo;
@@ -14,6 +15,7 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JRadioButton;
 import javax.swing.JSpinner;
+import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
@@ -38,9 +40,9 @@ public class DetalleOrdenVista extends javax.swing.JFrame {
         }
     };
 
-    private List<Categoria> categorias;
-    private List<Platillo> platillos;
+    private Usuario usuarioLogueado;
     private DescuentoOrdenControlador control;
+    private DetalleOrdenControlador controlDetalle = new DetalleOrdenControlador();
 
     public DetalleOrdenVista() {
         initComponents();
@@ -195,6 +197,7 @@ public class DetalleOrdenVista extends javax.swing.JFrame {
         jLabel16.setText("DESCUENTO");
 
         btnGuardar.setText("GUARDAR");
+        btnGuardar.addActionListener(this::btnGuardarActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -241,14 +244,14 @@ public class DetalleOrdenVista extends javax.swing.JFrame {
                                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                                     .addComponent(cmbCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
                                                     .addComponent(jLabel7))
-                                                .addGap(40, 40, 40)
+                                                .addGap(27, 27, 27)
                                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                                     .addComponent(cmbProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 167, javax.swing.GroupLayout.PREFERRED_SIZE)
                                                     .addComponent(jLabel8))
-                                                .addGap(18, 18, 18)
+                                                .addGap(19, 19, 19)
                                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                                    .addComponent(jLabel9)
-                                                    .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                                    .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                    .addComponent(jLabel9))
                                                 .addGap(18, 18, 18)
                                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                                     .addComponent(txtPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -320,17 +323,17 @@ public class DetalleOrdenVista extends javax.swing.JFrame {
                                             .addComponent(jLabel11))
                                         .addGap(2, 2, 2)
                                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                            .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                             .addComponent(txtPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                             .addComponent(spnnCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                                     .addGroup(layout.createSequentialGroup()
-                                        .addComponent(jLabel7)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                            .addComponent(jLabel7)
+                                            .addComponent(jLabel8))
                                         .addGap(7, 7, 7)
-                                        .addComponent(cmbCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addComponent(jLabel8)
-                                        .addGap(7, 7, 7)
-                                        .addComponent(cmbProducto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                            .addComponent(cmbCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(cmbProducto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(jLabel5)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -354,7 +357,6 @@ public class DetalleOrdenVista extends javax.swing.JFrame {
                         .addGap(65, 65, 65)
                         .addComponent(btnMas, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(3, 3, 3)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -373,7 +375,7 @@ public class DetalleOrdenVista extends javax.swing.JFrame {
                             .addComponent(txtTotal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txtSubtotal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txtDescuento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 21, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 27, Short.MAX_VALUE)
                 .addComponent(btnGuardar)
                 .addGap(16, 16, 16))
         );
@@ -386,10 +388,12 @@ public class DetalleOrdenVista extends javax.swing.JFrame {
     }//GEN-LAST:event_txtNombreActionPerformed
 
     private void btnMasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMasActionPerformed
-//        if (control != null) {
- //           control.agregarOrdenDetalleTabla();
-  //      }
+
     }//GEN-LAST:event_btnMasActionPerformed
+
+    private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnGuardarActionPerformed
 
 //    public static void main(String args[]) {
 //        /* Set the Nimbus look and feel */
@@ -421,42 +425,10 @@ public class DetalleOrdenVista extends javax.swing.JFrame {
         this.control = control;
     }
 
-//    public void cargarCategoria(List<Categoria> categorias) {
-//        this.categorias = categorias;
-//        cmbCategoria.removeAllItems();
-//        for (Categoria c : categorias) {
-//            cmbCategoria.addItem(c.getNombre());
-//        }
-//    }
-    
-//    public void cargarPlatillo(List<Platillo> platillo) {
-//        this.platillos = platillo;
-//        cmbProducto.removeAllItems();
-//        for (Platillo p : platillo) {
-//            cmbProducto.addItem(p.getNombre());
-//        }
-//    }
-
-//    public Categoria getCategoriaSeleccionada() {
-//        int id = cmbCategoria.getSelectedIndex();
-//        if (id < 0 || categorias == null) {
-//            return null;
-//        }
-//        return categorias.get(id);
-//    }
-
     public Categoria getCategoriaSeleccionada() {
         return (Categoria) cmbCategoria.getSelectedItem();
     }
 
-//    public Platillo getPlatilloSeleccionado() {
-//        int id = cmbProducto.getSelectedIndex();
-//        if (id < 0 || platillos == null) {
-//            return null;
-//        }
-//        return platillos.get(id);
-//    }
-    
     public Platillo getPlatilloSeleccionado() {
         return (Platillo) cmbProducto.getSelectedItem();
     }
@@ -530,7 +502,7 @@ public class DetalleOrdenVista extends javax.swing.JFrame {
     }
 
     public void setCmbCategoria(Categoria ca) {
-        this.cmbCategoria.addItem(ca);    
+        this.cmbCategoria.addItem(ca);
     }
 
     public JComboBox<Platillo> getCmbProducto() {
@@ -571,6 +543,14 @@ public class DetalleOrdenVista extends javax.swing.JFrame {
 
     public void setTxtNombre(String mensaje) {
         this.txtNombre.setText(mensaje);
+    }
+
+    public Usuario getUsuarioLogueado() {
+        return usuarioLogueado;
+    }
+
+    public void setUsuarioLogueado(Usuario u) {
+        this.usuarioLogueado = u;
     }
 
     public String getTxtPrecio() {
@@ -622,12 +602,14 @@ public class DetalleOrdenVista extends javax.swing.JFrame {
         return cmbMesa;
     }
 
-//    public void cargarMesa(List<Mesa> mesa) {
-//        cmbMesa.removeAllItems();
-//        for (Mesa m : mesa) {
-//            cmbMesa.addItem(m);
-//        }
-//    }
+    public String getTblaDetalleProd() {
+        return tblaDetalleProd.getName();
+    }
+
+    public void setTblaDetalleProd(JTable tblaDetalleProd) {
+        this.tblaDetalleProd = tblaDetalleProd;
+    }
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnGuardar;
