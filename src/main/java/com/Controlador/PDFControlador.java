@@ -24,6 +24,12 @@ public class PDFControlador {
         // 1. Obtener la mesa y el estado desde la vista
         String numeroMesa = String.valueOf(vista.getMesaSeleccionada());
         String estadoPedido = (String) (vista.getCmbEstado());
+        
+        // Obtener la nota de preparación desde la vista (suponiendo que el getter existe)
+        String notaPreparacion = vista.getTxtaNotasPre(); 
+        if (notaPreparacion == null || notaPreparacion.trim().isEmpty()) {
+            notaPreparacion = "Sin observaciones";
+        }
 
         StringBuilder reporte = new StringBuilder();
 
@@ -50,6 +56,10 @@ public class PDFControlador {
         }
 
         // 5. Pie de página: Captura directa de los totales calculados en la Vista
+        reporte.append("-----------------------------------------------------------------------\n");
+        reporte.append(" NOTA DE PREPARACIÓN:\n ");
+        reporte.append(notaPreparacion).append("\n");
+        
         String subtotalVista = vista.getTxtSubtotal();
         String descuentoVista = vista.getTxtDescuento();
         String totalVista = vista.getTxtTotal();
@@ -61,7 +71,9 @@ public class PDFControlador {
         reporte.append("-----------------------------------------------------------------------\n");
 
         // 6. Enviar al PDF
-        PDF pdf = new PDF();
+        if (this.pdf == null) {
+            this.pdf = new PDF();
+        }
         pdf.btnPDFActionPerformed(reporte.toString());
     }
 }

@@ -120,7 +120,7 @@ BEGIN
     UPDATE platillo
     SET estado = p_estado
     WHERE idplatillo = p_idPlatillo;
-
+    
     SET p_filasAfectadas = ROW_COUNT();
 END//
 DELIMITER ;
@@ -290,8 +290,6 @@ create table audit_platillo (
     nombre_platillo varchar(100),
     precio_anterior decimal(10,2),
     precio_nuevo decimal(10,2),
-    cantidad_anterior int,
-    cantidad_nueva int,
     fecha_cambio datetime default current_timestamp
 );
 
@@ -301,20 +299,41 @@ create trigger trg_audit_platillo_update
 after update on platillo
 for each row
 begin
-    -- se dispara si cambio el precio o la cantidad
-    if (old.precio = new.precio) or (old.cantidad = new.cantidad) then
-        insert into audit_platillo (id_platillo,nombre_platillo,precio_anterior,precio_nuevo,cantidad_anterior,cantidad_nueva,fecha_cambio)
+    -- se dispara si cambio el precio 
+    if (old.precio <> new.precio) then
+        insert into audit_platillo (id_platillo,nombre_platillo,precio_anterior,precio_nuevo,fecha_cambio)
         
-        values (old.idplatillo, old.nombre,old.precio,new.precio,old.cantidad,new.cantidad,now());
+        values (old.idplatillo, old.nombre,old.precio,new.precio,now());
     end if;
 end //
 delimiter ;
 
+select*from detalle_orden;
 select *from audit_platillo;
 
+-- ---------------------------VISTA------------------------------------------------
+create view view_resumen_ordenes_detallado as
+select 
+    o.id_orden,
+    o.estado as estado_orden,
+    m.numero_mesa,
+    m.capacidad as capacidad_mesa,
+    u.nombre as mesero,
+    count(d.id_detalle) as total_items_diferentes,
+    coalesce(sum(d.cantidad), 0) as cantidad_total_productos,
+    group_concat(concat(p.nombre, ' (x', d.cantidad, ')') separator ', ') as resumen_platillos,
+    o.subtotal,
+    o.monto_descuento,
+    o.total
+from orden o
+inner join mesa m on o.id_mesa = m.id_mesa
+inner join usuario u on o.idEmpleado = u.idEmpleado
+left join detalle_orden d on o.id_orden = d.id_orden
+left join platillo p on d.idPlatillo = p.idplatillo
+group by 
+    o.id_orden, o.estado, m.numero_mesa, m.capacidad, u.nombre, o.subtotal, o.monto_descuento, o.total;
 
-
-
+SELECT * FROM view_resumen_ordenes_detallado;
 
 
 
