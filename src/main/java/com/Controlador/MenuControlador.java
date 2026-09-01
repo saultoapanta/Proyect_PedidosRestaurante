@@ -10,6 +10,7 @@ import com.Modelo.Usuario;
 import com.Vista.DetalleOrdenVista;
 import com.Vista.MenuVista;
 import com.Vista.PlatilloVista;
+import com.Vista.ReporteVista;
 import java.util.List;
 
 public class MenuControlador {
@@ -40,6 +41,29 @@ public class MenuControlador {
         this.vistam.setVisible(false);
     }
 
+    public void abrirReporte() {
+        if (usuarioLogueado != null && "admin".equalsIgnoreCase(usuarioLogueado.getRol())) {
+            Platillo modelo = new Platillo();
+            ReporteVista vista = new ReporteVista();
+            ReporteControlador control = new ReporteControlador(modelo, vista);
+            
+            // Cargar datos iniciales en la vista
+           
+            control.setMenuVista(vistam);
+            control.cargarProductos();
+            
+            vista.setVisible(true);
+            this.vistam.setVisible(false);
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(
+                vistam, 
+                "Acceso Denegado: Solo el Administrador puede ingresar a la sección de reportes.", 
+                "Sin Privilegios", 
+                javax.swing.JOptionPane.WARNING_MESSAGE
+            );
+        }
+    }
+    
   public void tomarOrden() {
         Mesa modelom = new Mesa();
         Platillo platilloMod = new Platillo();
@@ -82,7 +106,6 @@ public class MenuControlador {
         controlMesa.cargarFecha();
  
         vista.setVisible(true);
-        //this.vistam.dispose();
     }
 
     public void salir() {
@@ -93,6 +116,7 @@ public class MenuControlador {
         vistam.getBntGestionProducto().addActionListener(e -> gestionProducto());
         vistam.getBtnTomarOrden().addActionListener(e -> tomarOrden());
         vistam.getBtnSalir().addActionListener(e -> salir());
+        vistam.getBtnReporteAdmin().addActionListener(e->abrirReporte());
         vistam.setVisible(true);
     }
 }

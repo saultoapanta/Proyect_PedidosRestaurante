@@ -44,7 +44,14 @@ public class MenuVista extends javax.swing.JFrame {
     public void setBtnTomarOrden(JButton btnTomarOrden) {
         this.btnTomarOrden = btnTomarOrden;
     }
-    
+
+    public JButton getBtnReporteAdmin() {
+        return btnReporteAdmin;
+    }
+
+    public void setBtnReporteAdmin(JButton btnReporteAdmin) {
+        this.btnReporteAdmin = btnReporteAdmin;
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -58,22 +65,27 @@ public class MenuVista extends javax.swing.JFrame {
         btnTomarOrden = new javax.swing.JButton();
         btnSalir = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
+        btnReporteAdmin = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Menu Administrador");
         setResizable(false);
 
         bntGestionProducto.setBackground(new java.awt.Color(255, 204, 153));
-        bntGestionProducto.setText("GESTION PRODUCTO");
+        bntGestionProducto.setText("GESTIÓN PRODUCTO");
+        bntGestionProducto.addActionListener(this::bntGestionProductoActionPerformed);
 
         btnTomarOrden.setBackground(new java.awt.Color(255, 204, 153));
         btnTomarOrden.setText("TOMAR ORDEN");
 
         btnSalir.setBackground(new java.awt.Color(255, 204, 204));
-        btnSalir.setText("salir");
+        btnSalir.setText("SALIR");
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 3, 24)); // NOI18N
-        jLabel1.setText("MENU");
+        jLabel1.setText("MENÚ");
+
+        btnReporteAdmin.setBackground(new java.awt.Color(255, 204, 153));
+        btnReporteAdmin.setText("REPORTE");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -81,18 +93,14 @@ public class MenuVista extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addGap(0, 79, Short.MAX_VALUE)
-                .addComponent(bntGestionProducto)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(bntGestionProducto, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnTomarOrden, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnReporteAdmin, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnSalir, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(98, 98, 98))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnTomarOrden)
-                .addGap(112, 112, 112))
             .addGroup(layout.createSequentialGroup()
-                .addGap(115, 115, 115)
-                .addComponent(btnSalir)
-                .addGap(0, 0, Short.MAX_VALUE))
-            .addGroup(layout.createSequentialGroup()
-                .addGap(122, 122, 122)
+                .addGap(117, 117, 117)
                 .addComponent(jLabel1)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -105,13 +113,19 @@ public class MenuVista extends javax.swing.JFrame {
                 .addComponent(bntGestionProducto)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnTomarOrden)
-                .addGap(12, 12, 12)
+                .addGap(18, 18, 18)
+                .addComponent(btnReporteAdmin)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnSalir)
-                .addContainerGap(69, Short.MAX_VALUE))
+                .addContainerGap(26, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void bntGestionProductoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bntGestionProductoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_bntGestionProductoActionPerformed
 
     /**
      * @param args the command line arguments
@@ -140,6 +154,7 @@ public class MenuVista extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton bntGestionProducto;
+    private javax.swing.JButton btnReporteAdmin;
     private javax.swing.JButton btnSalir;
     private javax.swing.JButton btnTomarOrden;
     private javax.swing.JLabel jLabel1;

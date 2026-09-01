@@ -3,6 +3,7 @@ package com.Modelo;
 import com.Controlador.ConexionBDD;
 import java.sql.CallableStatement;
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -201,12 +202,46 @@ public class Platillo {
 
             int filasAfectadas = ejecut.getInt(3);
             actualizado = filasAfectadas > 0;
-            
+
             System.out.println("actualizado correctamente ");
         } catch (SQLException e) {
-            System.out.println("Error al modificar el estado "+e );
+            System.out.println("Error al modificar el estado " + e);
         }
         return actualizado;
-        
+
     }
+    
+
+    // Método para consultar el SP de reportes 
+    public ArrayList<String[]> obtenerReporteVentasSP(Date fechaInicio, int idEmpleado, int idPlatillo) {
+        ArrayList<String[]> lista = new ArrayList<>();
+        String sql = "{call sp_reportesVentaPlatillo(?, ?, ?)}";
+
+        try (CallableStatement cs = conectado.prepareCall(sql)) {
+
+            cs.setDate(1, fechaInicio);
+            cs.setInt(2, idEmpleado);
+            cs.setInt(3, idPlatillo);
+
+            try (ResultSet rs = cs.executeQuery()) {
+                while (rs.next()) {
+                    String[] fila = new String[7];
+                    fila[0] = rs.getString("fecha_inicio");
+                    fila[1] = rs.getString("fecha_fin");
+                    fila[2] = String.valueOf(rs.getInt("idEmpleado"));
+                    fila[3] = rs.getString("mesero");
+                    fila[4] = rs.getString("platillo");
+                    fila[5] = String.valueOf(rs.getInt("cantidad_total"));
+                    fila[6] = String.valueOf(rs.getDouble("total_ventas"));
+
+                    lista.add(fila);
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("Error al ejecutar sp_reportesVentaPlatillo: " + e.getMessage());
+        }
+
+        return lista;
+    }
+
 }
