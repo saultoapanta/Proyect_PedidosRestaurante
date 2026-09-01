@@ -43,15 +43,14 @@ public class DescuentoOrdenControlador {
         }
 
         if (cantidad > 0) {
-           
-           
+
             String nombre = platillo.getNombre();
             double precio = platillo.getPrecio();
             double subtotal = cantidad * precio;
 
-            //int sigNum = vista.getModelo().getRowCount() + 1;
             vista.agregarFilaTabla(platillo.getIdPlatillo(), nombre, precio, cantidad, subtotal, categoria.getNombre());
-
+            platillo.setCantidad(stockDisponible - cantidad);
+            vista.setTxtCantidad(String.valueOf(platillo.getCantidad()));
             aplicarDescuento();
             vista.setSpnnCantidad(1);
         }
@@ -93,7 +92,5 @@ public class DescuentoOrdenControlador {
         }
         return sumaTotal;
     }
-
-  
 
 }

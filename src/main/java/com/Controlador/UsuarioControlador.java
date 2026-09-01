@@ -122,6 +122,8 @@ public class UsuarioControlador {
 
                 controlPdf.guardarPDF(); // se genera solo aquí, tras guardar exitosamente
 
+                //ordenVista.setTblaDetalleProd("");
+                ordenVista.getModelo().setRowCount(0);
                 ordenVista.setTxtSubtotal(0.0);
                 ordenVista.setTxtDescuento("0.00");
                 ordenVista.setTxtTotal("0.00");

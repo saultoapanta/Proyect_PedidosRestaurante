@@ -33,10 +33,11 @@ public class MenuControlador {
         Platillo modelo = new Platillo();
         PlatilloVista vista = new PlatilloVista();
         PlatilloControlador control = new PlatilloControlador(modelo, vista);
+        control.setMenuVista(vistam);
         control.iniciar();
         
         vista.setVisible(true);
-        this.vistam.dispose();
+        this.vistam.setVisible(false);
     }
 
   public void tomarOrden() {
@@ -81,7 +82,7 @@ public class MenuControlador {
         controlMesa.cargarFecha();
  
         vista.setVisible(true);
-        this.vistam.dispose();
+        //this.vistam.dispose();
     }
 
     public void salir() {

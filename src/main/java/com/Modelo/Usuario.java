@@ -121,7 +121,7 @@ public class Usuario {
             // 3. Ejecutar el Stored Procedure
             ejecutar.execute();
 
-            // 4. Recuperar la Primary Key recién insertada
+            
             String mensaje = ejecutar.getString(3);
             boolean esValido = ejecutar.getBoolean(4);
             String rol = ejecutar.getString(5);

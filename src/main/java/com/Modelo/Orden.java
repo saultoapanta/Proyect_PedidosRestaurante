@@ -22,7 +22,6 @@ public class Orden {
     private Usuario mesero;
     private Mesa mesa;
 
-    // private List<DetalleOrden> detalle;
     public Orden() {
     }
 
@@ -36,7 +35,6 @@ public class Orden {
         this.total = total;
         this.mesa = mesa;
         this.mesero = mesero;
-        //this.detalle = detalle;
     }
 
     public int getIdOrden() {
@@ -110,14 +108,6 @@ public class Orden {
     public void setMesero(Usuario mesero) {
         this.mesero = mesero;
     }
-
-//    public List<DetalleOrden> getDetalle() {
-//        return detalle;
-//    }
-//
-//    public void setDetalle(List<DetalleOrden> detalle) {
-//        this.detalle = detalle;
-//    }
     
     ConexionBDD conectar = new ConexionBDD();
     Connection conectado = (Connection) conectar.conectar();

@@ -21,7 +21,7 @@ public class PlatilloControlador {
     public PlatilloControlador(Platillo modelo, PlatilloVista vista) {
         this.modelo = modelo;
         this.vista = vista;
-        
+
         this.modeloc = new Categoria();
     }
 
@@ -64,7 +64,6 @@ public class PlatilloControlador {
         String cantidad = vista.getTxtCantidad();
         Categoria cateId = vista.getCategoriaSeleccionada();
         Categoria estado = vista.getCategoriaSeleccionada();
-        
 
         int idGenerado = modelo.insertarPatilloSP(modelo, cateId.getIdCate());
         if (!nombre.isEmpty() && !preciotx.isEmpty() && !cantidad.isEmpty() && cateId != null) {
@@ -161,13 +160,14 @@ public class PlatilloControlador {
     public void habilitarPlatillo() {
         cambiarEstado("Activo");
     }
-    
-    public void volver(){
-        if (menuvista != null) {
-            menuvista.setVisible(true);
-        }
+
+    public void volver() {
+        menuvista.setVisible(true);
         vista.dispose();
-        
+    }
+
+    public void setMenuVista(MenuVista menuvista) {
+        this.menuvista = menuvista;
     }
 
     public void iniciar() {
@@ -179,9 +179,8 @@ public class PlatilloControlador {
         vista.getTblPlatillo().getSelectionModel().addListSelectionListener(e -> seleccionarFila());
         vista.getBtnInactivo().addActionListener(e -> inhabilitarPlatillo());
         vista.getBntActivo().addActionListener(e -> habilitarPlatillo());
-        
-        vista.getBtnVolver().addActionListener(e->volver());
-        
+
+        vista.getBtnVolver().addActionListener(e -> volver());
         vista.setVisible(true);
     }
 }
