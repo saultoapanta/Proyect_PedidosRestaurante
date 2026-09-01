@@ -76,7 +76,7 @@ public class InicioSesionVista extends javax.swing.JFrame {
         jLabel3.setFont(new java.awt.Font("Segoe UI Black", 3, 12)); // NOI18N
         jLabel3.setText("CONTRASEÑA");
 
-        btnInicio.setText("INICIO");
+        btnInicio.setText("ACCEDER");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
